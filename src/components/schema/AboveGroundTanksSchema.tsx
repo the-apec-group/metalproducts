@@ -20,7 +20,7 @@ export default function AboveGroundTankSchema() {
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
@@ -40,7 +40,7 @@ export default function AboveGroundTankSchema() {
           "Metal Products Company manufactures heavy-duty, corrosion-resistant above ground gas tanks designed for durability, safety, and long-term performance across the U.S.",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         address: {
           "@type": "PostalAddress",

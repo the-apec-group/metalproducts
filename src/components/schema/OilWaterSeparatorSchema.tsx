@@ -20,7 +20,7 @@ export default function OilWaterSeparatorSchema() {
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
@@ -40,7 +40,7 @@ export default function OilWaterSeparatorSchema() {
           "Metal Products Company designs and manufactures durable, EPA-compliant oil-water separators that efficiently remove oils, fuels, and hydrocarbons from wastewater and stormwater.",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         address: {
           "@type": "PostalAddress",

@@ -20,7 +20,7 @@ export default function HomeSchema() {
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
@@ -40,7 +40,7 @@ export default function HomeSchema() {
           "Metal Products Company provides USA-made aboveground, underground, oil-water separator, oilfield, and specialty tank manufacturing services trusted since 1941.",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         address: {
           "@type": "PostalAddress",

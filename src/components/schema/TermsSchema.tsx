@@ -20,7 +20,7 @@ export default function TermsOfUseSchema() {
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         address: {
           "@type": "PostalAddress",

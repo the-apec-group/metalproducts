@@ -22,7 +22,7 @@ export default function OilfieldTankSchema() {
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
@@ -42,7 +42,7 @@ export default function OilfieldTankSchema() {
           "Metal Products Company designs and manufactures rugged, pressure-safe oilfield tanks built to handle extreme conditions, transport, and regulatory compliance across the United States.",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         address: {
           "@type": "PostalAddress",

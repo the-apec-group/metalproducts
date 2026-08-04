@@ -20,7 +20,7 @@ export default function UndergroundTankSchema() {
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
@@ -40,7 +40,7 @@ export default function UndergroundTankSchema() {
           "Metal Products Company manufactures durable, EPA-compliant underground storage tanks designed for long-term performance, corrosion resistance, and regulatory compliance across the U.S.",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.metalproductsusa.com/logo.png",
+          url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
         },
         address: {
           "@type": "PostalAddress",
