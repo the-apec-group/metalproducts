@@ -1,13 +1,11 @@
-import { SocialIcon } from "react-social-icons";
+import { Facebook, Linkedin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import React from "react";
 
 const socialLinks = [
-  "https://twitter.com",
-  "https://www.instagram.com",
-  "https://www.facebook.com",
-  "https://www.linkedin.com/company/metalproducts-company",
+  { url: "https://www.facebook.com/metalproductsusa", icon: Facebook, label: "Facebook" },
+  { url: "https://www.linkedin.com/company/metalproductscompany", icon: Linkedin, label: "LinkedIn" },
 ];
 
 const FooterNew: React.FC = () => {
@@ -82,17 +80,18 @@ const FooterNew: React.FC = () => {
           </div>
 
           {/* Social Icons */}
-          <div className="flex justify-center md:justify-start space-x-3">
-            {socialLinks.map((url, i) => (
-              <SocialIcon
+          <div className="flex justify-center md:justify-start space-x-4">
+            {socialLinks.map(({ url, icon: Icon, label }, i) => (
+              <a
                 key={i}
-                url={url}
+                href={url}
                 target="_blank"
-                bgColor="transparent"
-                fgColor="#ffffff"
-                style={{ height: 32, width: 32 }}
-                className="opacity-60 hover:opacity-100 transition-opacity duration-300"
-              />
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-white/60 hover:text-[#c62931] transition-colors duration-300"
+              >
+                <Icon className="w-6 h-6" />
+              </a>
             ))}
           </div>
         </div>
