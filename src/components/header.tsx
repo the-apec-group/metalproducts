@@ -136,6 +136,17 @@ const Header: React.FC = () => {
                   className="relative"
                   onMouseEnter={() => setTanksDropdownOpen(true)}
                   onMouseLeave={() => setTanksDropdownOpen(false)}
+                  onFocus={() => setTanksDropdownOpen(true)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) {
+                      setTanksDropdownOpen(false);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      setTanksDropdownOpen(false);
+                    }
+                  }}
                 >
                   <Link
                     href={path}
@@ -144,6 +155,8 @@ const Header: React.FC = () => {
                         ? "text-[#c62931]"
                         : "text-[#1a1a1a] hover:text-[#c62931]"
                     } ${isTanksActive ? "active" : ""}`}
+                    aria-haspopup="true"
+                    aria-expanded={tanksDropdownOpen}
                   >
                     {label}
                     <ChevronDown
@@ -204,7 +217,7 @@ const Header: React.FC = () => {
           {/* CTA Button */}
           <Link
             href="/contact"
-            className="hd-mono ml-4 px-5 py-2.5 bg-[#c62931] text-white text-xs tracking-[0.2em] uppercase hover:bg-[#a82228] transition-colors duration-300"
+            className="hd-mono ml-4 px-5 py-2.5 bg-[#a91f27] text-white text-xs tracking-[0.2em] uppercase hover:bg-[#8a1920] transition-colors duration-300"
           >
             Get Quote
           </Link>
@@ -330,7 +343,7 @@ const Header: React.FC = () => {
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="hd-mono mt-6 py-3 bg-[#c62931] text-white text-center text-xs tracking-[0.2em] uppercase hover:bg-[#a82228] transition-colors duration-300"
+            className="hd-mono mt-6 py-3 bg-[#a91f27] text-white text-center text-xs tracking-[0.2em] uppercase hover:bg-[#8a1920] transition-colors duration-300"
           >
             Get Quote
           </Link>

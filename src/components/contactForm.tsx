@@ -71,7 +71,7 @@ export default function ContactForm() {
         }
 
         .cf-btn {
-          background: #c62931;
+          background: #a91f27;
           color: #fff;
           font-family: var(--font-space-mono), monospace;
           font-size: 11px;
@@ -80,16 +80,17 @@ export default function ContactForm() {
           padding: 14px 32px;
           transition: background 0.3s;
         }
-        .cf-btn:hover { background: #a91f27; }
+        .cf-btn:hover { background: #8a1920; }
       `}</style>
 
       <form onSubmit={handleSubmit} className="space-y-6 mt-4">
         <div>
-          <label className="cf-mono text-[#c62931] text-[10px] tracking-widest uppercase block mb-2">
+          <label htmlFor="name" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
             Name
           </label>
           <input
             type="text"
+            id="name"
             name="name"
             placeholder="Your Name"
             value={formData.name}
@@ -99,11 +100,12 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label className="cf-mono text-[#c62931] text-[10px] tracking-widest uppercase block mb-2">
+          <label htmlFor="email" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
             Email
           </label>
           <input
             type="email"
+            id="email"
             name="email"
             placeholder="Email Address"
             value={formData.email}
@@ -113,11 +115,12 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label className="cf-mono text-[#c62931] text-[10px] tracking-widest uppercase block mb-2">
+          <label htmlFor="phone" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
             Phone
           </label>
           <input
             type="text"
+            id="phone"
             name="phone"
             placeholder="Phone Number"
             value={formData.phone}
@@ -126,10 +129,11 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label className="cf-mono text-[#c62931] text-[10px] tracking-widest uppercase block mb-2">
+          <label htmlFor="message" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
             Message
           </label>
           <textarea
+            id="message"
             name="message"
             placeholder="Your Message"
             value={formData.message}
@@ -144,12 +148,12 @@ export default function ContactForm() {
         </button>
 
         {submitted && (
-          <p className="cf-mono mt-4 text-green-600 text-sm">
+          <p role="alert" aria-live="polite" className="cf-mono mt-4 text-green-700 text-sm">
             Thank you! Message sent.
           </p>
         )}
         {error && (
-          <p className="cf-mono mt-4 text-[#c62931] text-sm">
+          <p role="alert" aria-live="polite" className="cf-mono mt-4 text-[#a91f27] text-sm">
             Something went wrong. Please try again.
           </p>
         )}
