@@ -85,7 +85,7 @@ const Header: React.FC = () => {
           left: 0;
           width: 0;
           height: 2px;
-          background: #c62931;
+          background: #a91f27;
           transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .hd-nav-link:hover::after,
@@ -101,13 +101,13 @@ const Header: React.FC = () => {
         }
         .hd-dropdown-item:hover,
         .hd-dropdown-item.active {
-          border-left-color: #c62931;
+          border-left-color: #a91f27;
           background: rgba(198, 41, 49, 0.05);
         }
       `}</style>
 
       {/* Top accent line */}
-      <div className="h-[3px] bg-gradient-to-r from-[#c62931] via-[#c62931] to-[#c62931]/30" />
+      <div className="h-[3px] bg-gradient-to-r from-[#a91f27] via-[#a91f27] to-[#a91f27]/30" />
 
       {/* Desktop Header */}
       <div className="hidden md:flex items-center justify-between max-w-[1440px] mx-auto px-8 lg:px-16 py-3">
@@ -133,7 +133,7 @@ const Header: React.FC = () => {
                 <div
                   key={path}
                   ref={dropdownRef}
-                  className="relative"
+                  className="relative flex items-center"
                   onMouseEnter={() => setTanksDropdownOpen(true)}
                   onMouseLeave={() => setTanksDropdownOpen(false)}
                   onFocus={() => setTanksDropdownOpen(true)}
@@ -142,29 +142,40 @@ const Header: React.FC = () => {
                       setTanksDropdownOpen(false);
                     }
                   }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") {
-                      setTanksDropdownOpen(false);
-                    }
-                  }}
                 >
                   <Link
                     href={path}
-                    className={`hd-display hd-nav-link flex items-center gap-1.5 text-sm lg:text-[15px] font-medium uppercase tracking-[0.15em] transition-colors duration-300 ${
+                    className={`hd-display hd-nav-link text-sm lg:text-[15px] font-medium uppercase tracking-[0.15em] transition-colors duration-300 ${
                       isTanksActive
-                        ? "text-[#c62931]"
-                        : "text-[#1a1a1a] hover:text-[#c62931]"
+                        ? "text-[#a91f27]"
+                        : "text-[#1a1a1a] hover:text-[#a91f27]"
                     } ${isTanksActive ? "active" : ""}`}
-                    aria-haspopup="true"
-                    aria-expanded={tanksDropdownOpen}
                   >
                     {label}
+                  </Link>
+                  <button
+                    className={`ml-1.5 p-1 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#a91f27]/50 transition-colors duration-300 ${
+                      isTanksActive ? "text-[#a91f27]" : "text-[#1a1a1a] hover:text-[#a91f27]"
+                    }`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setTanksDropdownOpen(!tanksDropdownOpen);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") {
+                        setTanksDropdownOpen(false);
+                      }
+                    }}
+                    aria-haspopup="true"
+                    aria-expanded={tanksDropdownOpen}
+                    aria-label={`Toggle ${label} dropdown`}
+                  >
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         tanksDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
-                  </Link>
+                  </button>
 
                   {/* Dropdown Panel */}
                   <div
@@ -184,8 +195,8 @@ const Header: React.FC = () => {
                               href={path}
                               className={`hd-dropdown-item hd-display block px-5 py-3 text-sm font-medium uppercase tracking-[0.1em] transition-all duration-200 ${
                                 isItemActive
-                                  ? "active text-[#c62931]"
-                                  : "text-[#1a1a1a] hover:text-[#c62931]"
+                                  ? "active text-[#a91f27]"
+                                  : "text-[#1a1a1a] hover:text-[#a91f27]"
                               }`}
                             >
                               {label}
@@ -205,8 +216,8 @@ const Header: React.FC = () => {
                 href={path}
                 className={`hd-display hd-nav-link text-sm lg:text-[15px] font-medium uppercase tracking-[0.15em] transition-colors duration-300 ${
                   isActive
-                    ? "text-[#c62931] active"
-                    : "text-[#1a1a1a] hover:text-[#c62931]"
+                    ? "text-[#a91f27] active"
+                    : "text-[#1a1a1a] hover:text-[#a91f27]"
                 }`}
               >
                 {label}
@@ -237,7 +248,7 @@ const Header: React.FC = () => {
         </Link>
 
         <button
-          className="relative w-8 h-8 flex items-center justify-center text-[#c62931] focus:outline-none"
+          className="relative w-8 h-8 flex items-center justify-center text-[#a91f27] focus:outline-none"
           onClick={toggleMenu}
           aria-label="Toggle Menu"
         >
@@ -280,7 +291,7 @@ const Header: React.FC = () => {
                   <button
                     onClick={() => setMobileTanksOpen(!mobileTanksOpen)}
                     className={`hd-display flex items-center justify-between w-full uppercase text-base font-medium tracking-[0.15em] transition-colors duration-300 ${
-                      isTanksActive ? "text-[#c62931]" : "text-[#1a1a1a]"
+                      isTanksActive ? "text-[#a91f27]" : "text-[#1a1a1a]"
                     }`}
                   >
                     {label}
@@ -310,8 +321,8 @@ const Header: React.FC = () => {
                           }}
                           className={`hd-display text-sm font-medium uppercase tracking-[0.1em] pl-3 py-2 border-l-2 transition-all duration-200 ${
                             isItemActive
-                              ? "text-[#c62931] border-[#c62931]"
-                              : "text-[#555] border-transparent hover:text-[#c62931] hover:border-[#c62931]/50"
+                              ? "text-[#a91f27] border-[#a91f27]"
+                              : "text-[#555] border-transparent hover:text-[#a91f27] hover:border-[#a91f27]/50"
                           }`}
                         >
                           {label}
@@ -330,8 +341,8 @@ const Header: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className={`hd-display border-b border-black/5 py-4 uppercase text-base font-medium tracking-[0.15em] transition-colors duration-300 ${
                   isActive
-                    ? "text-[#c62931]"
-                    : "text-[#1a1a1a] hover:text-[#c62931]"
+                    ? "text-[#a91f27]"
+                    : "text-[#1a1a1a] hover:text-[#a91f27]"
                 }`}
               >
                 {label}

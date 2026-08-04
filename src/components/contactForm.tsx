@@ -93,7 +93,7 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-6 mt-4">
         {/* Honeypot Field */}
         <div style={{ display: "none" }} aria-hidden="true">
-          <label htmlFor="bot-field">Don't fill this out if you're human:</label>
+          <label htmlFor="bot-field">Don&apos;t fill this out if you&apos;re human:</label>
           <input
             type="text"
             id="bot-field"
