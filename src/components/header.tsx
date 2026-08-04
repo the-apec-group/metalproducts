@@ -70,42 +70,6 @@ const Header: React.FC = () => {
           : "bg-[#f7f4f0]/80 backdrop-blur-sm"
       }`}
     >
-      <style>{`
-        .hd-display { font-family: var(--font-oswald), sans-serif; }
-        .hd-mono { font-family: var(--font-space-mono), monospace; }
-
-        .hd-nav-link {
-          position: relative;
-          letter-spacing: 0.12em;
-        }
-        .hd-nav-link::after {
-          content: '';
-          position: absolute;
-          bottom: -4px;
-          left: 0;
-          width: 0;
-          height: 2px;
-          background: #a91f27;
-          transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .hd-nav-link:hover::after,
-        .hd-nav-link.active::after {
-          width: 100%;
-        }
-
-        .hd-dropdown-item {
-          position: relative;
-          padding-left: 1rem;
-          border-left: 2px solid transparent;
-          transition: all 0.2s ease;
-        }
-        .hd-dropdown-item:hover,
-        .hd-dropdown-item.active {
-          border-left-color: #a91f27;
-          background: rgba(198, 41, 49, 0.05);
-        }
-      `}</style>
-
       {/* Top accent line */}
       <div className="h-[3px] bg-gradient-to-r from-[#a91f27] via-[#a91f27] to-[#a91f27]/30" />
 

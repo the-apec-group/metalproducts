@@ -11,26 +11,6 @@ const socialLinks = [
 const FooterNew: React.FC = () => {
   return (
     <footer className="relative text-gray-300 bg-[#111] overflow-hidden">
-      <style>{`
-        .ft-display { font-family: var(--font-oswald), sans-serif; }
-        .ft-mono    { font-family: var(--font-space-mono), monospace; }
-
-        .ft-paper-grid {
-          background-image:
-            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-          background-size: 52px 52px;
-        }
-
-        .ft-link {
-          transition: color 0.25s, transform 0.25s;
-        }
-        .ft-link:hover {
-          color: #c62931;
-          transform: translateX(3px);
-        }
-      `}</style>
-
       {/* Paper grid bg */}
       <div className="absolute inset-0 ft-paper-grid pointer-events-none" />
 
