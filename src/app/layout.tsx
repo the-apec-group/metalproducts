@@ -7,9 +7,9 @@ import {
 } from "next/font/google";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import Script from "next/script";
 import Header from "@/components/header";
 import FooterNew from "@/components/footer";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 
 const raleway = Raleway({
   subsets: ["latin"],
@@ -74,19 +74,8 @@ export default function RootLayout({
         {/* Render children */}
         <div className="max-w-[2560px] mx-auto">{children}</div>
         <FooterNew />
-        {/* Google Analytics */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=G-5Y0YVX1DPN"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-5Y0YVX1DPN');
-          `}
-        </Script>
+        {/* Google Analytics Cookie Consent */}
+        <AnalyticsConsent />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
