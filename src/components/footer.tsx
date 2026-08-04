@@ -141,7 +141,7 @@ const FooterNew: React.FC = () => {
             </Link>
           </div>
 
-          {/* Right — OrangeLabs credit */}
+          {/* Right — OrangeLabs credit
           <a
             href="https://northernware.ph"
             target="_blank"
@@ -149,7 +149,6 @@ const FooterNew: React.FC = () => {
             aria-label="Built by Northernware"
             className="group ft-mono relative inline-flex items-center gap-2.5"
           >
-            {/* Acid pulse dot */}
             <span
               aria-hidden
               className="relative flex h-2.5 w-2.5 flex-shrink-0"
@@ -173,6 +172,7 @@ const FooterNew: React.FC = () => {
               </span>
             </span>
           </a>
+          */}
         </div>
       </div>
     </footer>
