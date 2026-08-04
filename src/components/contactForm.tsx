@@ -19,6 +19,7 @@ export default function ContactForm() {
 
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
+  const [botField, setBotField] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -29,6 +30,12 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(false);
+
+    // Spam mitigation: If honeypot is filled, simulate success and abort
+    if (botField) {
+      setSubmitted(true);
+      return;
+    }
 
     try {
       const response = await fetch("https://formspree.io/f/xovwoppj", {
@@ -84,6 +91,19 @@ export default function ContactForm() {
       `}</style>
 
       <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+        {/* Honeypot Field */}
+        <div style={{ display: "none" }} aria-hidden="true">
+          <label htmlFor="bot-field">Don't fill this out if you're human:</label>
+          <input
+            type="text"
+            id="bot-field"
+            name="bot-field"
+            value={botField}
+            onChange={(e) => setBotField(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
         <div>
           <label htmlFor="name" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
             Name
