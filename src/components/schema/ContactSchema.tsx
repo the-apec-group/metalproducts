@@ -17,6 +17,7 @@ export default function ContactPageSchema() {
         "@type": "Organization",
         "@id": "https://www.metalproductsusa.com#organization",
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks", "Metal Products Co."],
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
@@ -25,6 +26,27 @@ export default function ContactPageSchema() {
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
           "https://www.facebook.com/metalproductsusa",
+          "https://www.pei.org",
+          "https://steeltank.com",
+        ],
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
+        memberOf: [
+          {
+            "@type": "Organization",
+            name: "Petroleum Equipment Institute",
+            alternateName: "PEI",
+            url: "https://www.pei.org",
+          },
+          {
+            "@type": "Organization",
+            name: "Steel Tank Institute / Steel Plate Fabricators Association",
+            alternateName: "STI/SPFA",
+            url: "https://steeltank.com",
+          },
         ],
         description:
           "Metal Products Company — trusted U.S. manufacturer of aboveground, underground, and specialty tanks since 1941.",

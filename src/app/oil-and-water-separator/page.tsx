@@ -4,6 +4,7 @@ import Hero_Separator from "./sections/hero_separator";
 import Intro_Separator from "./sections/intro_separator";
 import Choose_Separator from "./sections/choose_separator";
 import Features_Separator from "./sections/features_separator";
+import Specs_Separator from "./sections/specs_separator";
 import Benefits_Separator from "./sections/benefits_separator";
 import CTA from "../contact/sections/cta";
 import PDFs_Separator from "./sections/pdfs_separator";
@@ -31,6 +32,7 @@ const OilAndWaterSeparator: React.FC = () => {
       <Intro_Separator />
       <Choose_Separator />
       <Features_Separator />
+      <Specs_Separator />
       <Benefits_Separator />
       <CTA />
       <PDFs_Separator />
