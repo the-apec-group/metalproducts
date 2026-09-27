@@ -11,9 +11,27 @@ import ContactCTA from "./home/sections/cta";
 import HomeSchema from "@/components/schema/HomeSchema";
 
 export const metadata: Metadata = {
-  title: "Top Tank Manufacturers | Metal Products USA",
+  title:
+    "UL-Listed Storage Tank Manufacturers | Aboveground & Underground Tanks | Metal Products USA",
   description:
-    "Explore USA-made industrial storage tanks from Metal Products USA—trusted manufacturers serving energy, agriculture, fuel, and commercial industries.",
+    "UL-listed storage tank manufacturers specializing in custom aboveground tanks, underground tanks, and oil-water separators. USA-engineered and trusted since 1941.",
+  openGraph: {
+    title:
+      "UL-Listed Storage Tank Manufacturers | Aboveground & Underground Tanks | Metal Products USA",
+    description:
+      "UL-listed storage tank manufacturers specializing in custom aboveground tanks, underground tanks, and oil-water separators. USA-engineered and trusted since 1941.",
+    url: "https://www.metalproductsusa.com",
+    siteName: "Metal Products USA",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "UL-Listed Storage Tank Manufacturers | Aboveground & Underground Tanks | Metal Products USA",
+    description:
+      "UL-listed storage tank manufacturers specializing in custom aboveground tanks, underground tanks, and oil-water separators. USA-engineered and trusted since 1941.",
+  },
   robots: "index, follow",
   alternates: {
     canonical: "/",
