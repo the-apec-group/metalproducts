@@ -4,6 +4,7 @@ import Hero_AboveGround from "./sections/hero_aboveground";
 import Intro_AboveGround from "./sections/intro_aboveground";
 import Choose_AboveGround from "./sections/choose_aboveground";
 import Features_AboveGround from "./sections/features_aboveground";
+import Specs_AboveGround from "./sections/specs_aboveground";
 import Benefits_AboveGround from "./sections/benefits_aboveground";
 import CTA from "../contact/sections/cta";
 import Concerns_AboveGround from "./sections/concerns_aboveground";
@@ -30,6 +31,7 @@ const AboveGroundTanks: React.FC = () => {
       <Intro_AboveGround />
       <Choose_AboveGround />
       <Features_AboveGround />
+      <Specs_AboveGround />
       <Benefits_AboveGround />
       <CTA />
       <Trust_AboveGround />

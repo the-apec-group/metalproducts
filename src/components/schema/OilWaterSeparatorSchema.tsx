@@ -17,6 +17,7 @@ export default function OilWaterSeparatorSchema() {
         "@type": "Organization",
         "@id": "https://www.metalproductsusa.com#organization",
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks", "Metal Products Co."],
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
@@ -25,6 +26,39 @@ export default function OilWaterSeparatorSchema() {
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
           "https://www.facebook.com/metalproductsusa",
+          "https://www.pei.org",
+          "https://steeltank.com",
+        ],
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
+        memberOf: [
+          {
+            "@type": "Organization",
+            name: "Petroleum Equipment Institute",
+            alternateName: "PEI",
+            url: "https://www.pei.org",
+          },
+          {
+            "@type": "Organization",
+            name: "Steel Tank Institute / Steel Plate Fabricators Association",
+            alternateName: "STI/SPFA",
+            url: "https://steeltank.com",
+          },
+        ],
+        hasCredential: [
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: "UL 58 Standard for Steel Underground Tanks for Flammable and Combustible Liquids",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: "UL 142 Standard for Steel Aboveground Tanks",
+          },
         ],
         foundingDate: "1941",
         slogan: "Let's Talk — We've Been Building Trust Since 1941",
@@ -34,11 +68,17 @@ export default function OilWaterSeparatorSchema() {
         "@id": "https://www.metalproductsusa.com#localbusiness",
         additionalType: ["https://schema.org/Manufacturer"],
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks"],
         url: "https://www.metalproductsusa.com/oil-and-water-separator",
         telephone: "+1-770-945-8383",
         email: "sales@metalproductsusa.com",
         description:
           "Metal Products Company designs and manufactures durable, EPA-compliant oil-water separators that efficiently remove oils, fuels, and hydrocarbons from wastewater and stormwater.",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
         logo: {
           "@type": "ImageObject",
           url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",

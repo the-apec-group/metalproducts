@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
 const trustPoints = [
-  "A heritage of trust—Building Trust Since 1941",
-  "UL-listed manufacturing standards",
-  "Active membership in the Petroleum Equipment Institute (PEI)",
-  "A rich portfolio of installations across commercial and government sectors",
+  "A heritage of trust — American tank manufacturing in Georgia since 1941",
+  "Licensed Steel Tank Institute (STI/SPFA) fabricator of Fireguard® (UL 2085) and Flameshield® (UL 142)",
+  "Active manufacturer membership in the Petroleum Equipment Institute (PEI)",
+  "Engineered with Morrison Bros. Co. venting, OPW sumps, and turnkey installation via The APEC Group",
 ];
 
 const Trust_AboveGround: React.FC = () => {

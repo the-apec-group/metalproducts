@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Hero_Underground from "./sections/hero_underground";
 import Choose_Underground from "./sections/choose_underground";
 import Features_Underground from "./sections/features_underground";
+import Specs_Underground from "./sections/specs_underground";
 import Benefits_Underground from "./sections/benefits_underground";
 import Concerns_Underground from "./sections/concerns_underground";
 import Trust_Underground from "./sections/trust_underground";
@@ -29,6 +30,7 @@ const UndergroundTanks: React.FC = () => {
       <Hero_Underground />
       <Choose_Underground />
       <Features_Underground />
+      <Specs_Underground />
       <Benefits_Underground />
       <CTA />
       <PDFs_Underground />

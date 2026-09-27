@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
 const trustPoints = [
-  "Heritage of trust — Building Trust Since 1941",
-  "UL-listed manufacturing standards",
-  "Active membership in the Petroleum Equipment Institute (PEI)",
-  "A record of trusted installations in commercial and government sectors",
+  "Heritage of trust — American petroleum tank engineering in Georgia since 1941",
+  "Licensed Steel Tank Institute (STI/SPFA) manufacturer of STI-P3®, ACT-100®, and Elutron® UST systems",
+  "Fabricated to UL 58 & UL 1746 standards meeting EPA 40 CFR Part 280 and NFPA 30 rules",
+  "Active PEI manufacturer member with turnkey installation coordination via The APEC Group",
 ];
 
 const Trust_Underground: React.FC = () => {

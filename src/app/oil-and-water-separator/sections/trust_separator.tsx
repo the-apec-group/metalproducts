@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
 const trustPoints = [
-  "A proven record Building Trust Since 1941",
-  "UL-listed manufacturing standards",
-  "Membership in the Petroleum Equipment Institute (PEI)",
-  "A strong portfolio of commercial and government installations",
+  "A proven record — American environmental engineering in Georgia since 1941",
+  "Fabricated to UL 58 & UL 142 standards meeting EPA SPCC (40 CFR 112) and API 421 rules",
+  "Active manufacturer membership in the Petroleum Equipment Institute (PEI)",
+  "Full engineering coordination and turnkey field support through The APEC Group network",
 ];
 
 const Trust_Separator: React.FC = () => {

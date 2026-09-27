@@ -17,6 +17,7 @@ export default function HomeSchema() {
         "@type": "Organization",
         "@id": "https://www.metalproductsusa.com#organization",
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks", "Metal Products Co."],
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
@@ -25,6 +26,54 @@ export default function HomeSchema() {
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
           "https://www.facebook.com/metalproductsusa",
+          "https://www.pei.org",
+          "https://steeltank.com",
+        ],
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
+        memberOf: [
+          {
+            "@type": "Organization",
+            name: "Petroleum Equipment Institute",
+            alternateName: "PEI",
+            url: "https://www.pei.org",
+          },
+          {
+            "@type": "Organization",
+            name: "Steel Tank Institute / Steel Plate Fabricators Association",
+            alternateName: "STI/SPFA",
+            url: "https://steeltank.com",
+          },
+        ],
+        hasCredential: [
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: "UL 142 Standard for Steel Aboveground Tanks",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: "UL 2085 Protected Aboveground Tanks for Flammable and Combustible Liquids",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: "UL 58 Standard for Steel Underground Tanks for Flammable and Combustible Liquids",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "certification",
+            name: "UL 1746 External Corrosion Protection Systems for Underground Steel Storage Tanks",
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "license",
+            name: "Steel Tank Institute (STI) Licensed Fabricator",
+          },
         ],
         foundingDate: "1941",
         slogan: "Let's Talk — We've Been Building Trust Since 1941",
@@ -34,11 +83,17 @@ export default function HomeSchema() {
         "@id": "https://www.metalproductsusa.com#localbusiness",
         additionalType: ["https://schema.org/Manufacturer"],
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks"],
         url: "https://www.metalproductsusa.com",
         telephone: "+1-770-945-8383",
         email: "sales@metalproductsusa.com",
         description:
           "Metal Products Company provides USA-made aboveground, underground, oil-water separator, oilfield, and specialty tank manufacturing services trusted since 1941.",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
         logo: {
           "@type": "ImageObject",
           url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
