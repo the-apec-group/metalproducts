@@ -104,8 +104,20 @@ const FooterNew: React.FC = () => {
             rights reserved.
           </p>
 
-          {/* Center — Legal Links */}
-          <div className="flex space-x-6 ft-mono text-xs text-white/40 tracking-wide">
+          {/* Center — Legal & Reference Links */}
+          <div className="flex flex-wrap justify-center gap-6 ft-mono text-xs text-white/40 tracking-wide">
+            <Link
+              href="/glossary"
+              className="hover:text-[#c62931] transition-colors"
+            >
+              Technical Glossary
+            </Link>
+            <Link
+              href="/resources"
+              className="hover:text-[#c62931] transition-colors"
+            >
+              Documentation
+            </Link>
             <Link
               href="/privacy-policy"
               className="hover:text-[#c62931] transition-colors"

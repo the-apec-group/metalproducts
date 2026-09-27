@@ -8,32 +8,32 @@ const faqs = [
   {
     question: "What does an oil-water separator do?",
     answer:
-      "It removes oil, fuel, and hydrocarbons from wastewater or stormwater before discharge — protecting the environment and helping you stay compliant.",
+      "An oil-water separator removes free oils, petroleum hydrocarbons, and suspended solids from industrial wastewater and stormwater runoff using Stokes' Law gravitational buoyancy separation and high-efficiency oleophilic coalescing media packs before safe environmental discharge.",
   },
   {
     question: "Are your separators EPA-compliant?",
     answer:
-      "Absolutely. They're engineered to align with EPA SPCC regulations, local guidelines, and environmental best practices.",
+      "Yes. Our oil-water separators are engineered to achieve effluent hydrocarbon discharge concentrations of 5 to 10 ppm, satisfying EPA SPCC rule 40 CFR Part 112, Clean Water Act NPDES discharge permits, and municipal wastewater pre-treatment ordinances.",
   },
   {
     question: "Can you build a custom separator?",
     answer:
-      "Yes — we manufacture custom models to match your specific site requirements and flow rates.",
+      "Yes. Metal Products Company custom-engineers oil-water separators tailored to your facility's peak storm runoff flow rates (GPM), specific influent hydrocarbon concentrations, gravity or pumped inlet configurations, and below-grade or aboveground operational layouts.",
   },
   {
     question: "What materials are used in construction?",
     answer:
-      "High-quality steel with specialized corrosion-resistant coatings ensures long-term durability.",
+      "Our oil-water separators are fabricated from heavy-gauge structural carbon steel or stainless steel, protected internally and externally with high-build chemical-resistant epoxy linings that resist petroleum acids, abrasive sand grit, and harsh wastewater chemicals.",
   },
   {
     question: "Do you ship nationwide?",
     answer:
-      "Yes — manufactured in Georgia and shipped across the U.S., including Texas, Florida, and all major fueling regions.",
+      "Yes. Metal Products Company manufactures and ships oil-water separators nationwide, serving commercial fleet maintenance depots, military airports, railroad yards, utility substations, and industrial manufacturing facilities throughout all 50 states from our Suwanee plant.",
   },
   {
     question: "How often should it be maintained?",
     answer:
-      "Routine inspections are recommended at least quarterly. Actual cleaning intervals depend on usage and water quality.",
+      "Routine visual inspections of sludge accumulation and oil layer thickness should be conducted monthly, while scheduled sludge pumping and coalescing media pack washdowns are typically performed semi-annually or quarterly depending on facility wastewater volumes.",
   },
 ];
 

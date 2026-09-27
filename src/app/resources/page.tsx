@@ -5,12 +5,12 @@ import { Metadata } from "next";
 import ResourcesIntro from "./sections/resourcesIntro";
 
 export const metadata: Metadata = {
-  title: "Reliable Oilfield Tanks for Storage & Safety",
+  title: "Technical Resources & Tank Specifications | Metal Products Company",
   description:
-    "Find oilfield tanks made for secure storage and environmental safety. Designed to handle demanding oilfield conditions.",
+    "Access official engineering drawings, UL installation manuals, and specification sheets for aboveground, underground, and oil-water separator tanks.",
   robots: "index,follow",
   alternates: {
-    canonical: "https://www.metalproductsusa.com/oilfield-tanks-resources",
+    canonical: "https://www.metalproductsusa.com/resources",
   },
 };
 

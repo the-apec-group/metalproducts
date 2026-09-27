@@ -8,27 +8,27 @@ const faqs = [
   {
     question: "When was Metal Products founded?",
     answer:
-      "We were founded in 1941 to fabricate WWII Liberty Ship components before expanding into petroleum storage tanks.",
+      "Metal Products Company was founded in 1941 in Georgia, initially fabricating specialized steel marine components for WWII Liberty Ships before dedicating its engineering and manufacturing operations to commercial petroleum and industrial liquid storage tanks.",
   },
   {
     question: "Who were the founders?",
     answer:
-      "Metal Products was founded by C.E. Gammage and Robert Harris, Georgia Tech alumni.",
+      "The company was established in 1941 by C.E. Gammage and Robert Harris, two Georgia Institute of Technology (Georgia Tech) engineering alumni whose metallurgical expertise and structural precision established our enduring manufacturing standards.",
   },
   {
     question: "What industries do you serve?",
     answer:
-      "We serve petroleum, agriculture, energy, commercial, municipal, and government facilities across the U.S.",
+      "We engineer and fabricate storage systems for retail petroleum marketing, commercial aviation, agricultural bulk storage, chemical processing plants, municipal water facilities, emergency generator backup infrastructure, and federal government defense installations across the country.",
   },
   {
     question: "Where are your facilities located?",
     answer:
-      "Our primary plant is in Suwanee, GA, expanded multiple times since 1978. We also operated an additional facility in Alachua, FL.",
+      "Our headquarters and primary heavy manufacturing plant is located at 725 Main Street in Suwanee, Georgia, occupying a multi-acre fabrication facility that has expanded repeatedly since 1978 to support high-capacity automated steel fabrication.",
   },
   {
     question: "Who owns the company today?",
     answer:
-      "Since 2023, Metal Products has been owned by Ali Husain, continuing the legacy with new innovations.",
+      "Since 2023, Metal Products Company has been owned and led by Ali Husain, who has modernized manufacturing lines, integrated advanced robotics, and expanded compliance testing capabilities while maintaining our 80-year legacy of American manufacturing excellence.",
   },
 ];
 
