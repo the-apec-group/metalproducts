@@ -119,7 +119,8 @@ const Hero: React.FC = () => {
               strokeDasharray="3 5"
             />
           </svg>
-          <svg viewBox="0 0 140 140" className="w-full h-full absolute inset-0">
+          <svg viewBox="0 0 140 140" className="w-full h-full absolute inset-0" aria-label="EST. 1941 USA" role="img">
+            <title>EST. 1941 USA</title>
             <circle
               cx="70"
               cy="70"
@@ -149,7 +150,7 @@ const Hero: React.FC = () => {
               fontWeight="700"
               letterSpacing="2"
             >
-              1987
+              1941
             </text>
             <text
               x="70"
