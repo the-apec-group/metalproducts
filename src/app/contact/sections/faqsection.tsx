@@ -8,27 +8,27 @@ const faqs = [
   {
     question: "What can I expect when I request a quote?",
     answer:
-      "You'll receive a prompt, customized response outlining specifications, timelines, and cost estimates.",
+      "When you request a quote, our engineering team delivers an itemized proposal including detailed tank dimensional drawings, capacity calculations, standard compliance certifications (UL, STI, EPA), projected fabrication lead times, and transparent freight delivery costs.",
   },
   {
     question: "Can you help with technical details or compliance requirements?",
     answer:
-      "Yes—from SPCC and EPA guidelines to UL standards, our team provides technical guidance every step of the way.",
+      "Yes. Our certified tank specialists provide hands-on technical guidance navigating UL 142 and 2085 standards, NFPA 30 and 30A flammable liquid codes, EPA SPCC spill compliance, and state environmental regulations to ensure your tank installation passes inspection without delays.",
   },
   {
     question: "Do you accommodate custom tank designs?",
     answer:
-      "Absolutely—most of our work is custom-engineered to match client needs and operational constraints.",
+      "Yes. Our in-house design engineering department works directly with your mechanical plans, CAD drawings, and fluid specifications to customize tank dimensions, nozzle configurations, internal baffles, ladder platforms, and secondary containment structures for your exact job site.",
   },
   {
     question: "How soon will I get a response?",
     answer:
-      "Typically, a team member will reach out within 1 business day—faster if it's urgent.",
+      "Inquiries submitted through our online portal or phone lines are reviewed by an engineer within 1 business day, with same-day emergency responses available for rapid-turnaround municipal replacements or urgent commercial fueling infrastructure quotes.",
   },
   {
     question: "Can I visit your facility?",
     answer:
-      "Yes! We welcome appointments at our Suwanee, GA plant for consultations or tours—reach out to schedule.",
+      "Yes. Commercial contractors, engineers, and facility owners are welcome to tour our Suwanee, Georgia manufacturing plant to inspect automated welding bays, coating booths, and ongoing tank fabrication—simply contact our sales team to coordinate an appointment.",
   },
 ];
 

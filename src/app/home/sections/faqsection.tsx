@@ -8,27 +8,27 @@ const faqs = [
   {
     question: "What types of tanks do you produce?",
     answer:
-      "We offer aboveground, underground, oilfield, oil-water separators, and specialty tank systems like Fireguard® and Flameshield®.",
+      "Metal Products Company manufactures steel aboveground storage tanks (UL 142, UL 2085 Fireguard®, Flameshield®), underground storage tanks (UL 58, STI-P3®, ACT-100®), EPA SPCC compliant oil-water separators, and heavy-duty oilfield stock tanks engineered for commercial, municipal, and industrial fuel storage applications.",
   },
   {
     question: "Can I get help selecting the right tank?",
     answer:
-      "Yes—we provide engineering support and custom proposals based on your operational needs.",
+      "Yes. Our engineering team provides comprehensive design support by analyzing your chemical compatibility, containment volume, spatial footprint, and regulatory requirements (such as NFPA 30, EPA SPCC, or local fire codes) to deliver custom CAD drawings and certified manufacturing proposals.",
   },
   {
     question: "Do you support nationwide shipping and delivery?",
     answer:
-      "Certainly—we build in Georgia and ship across all U.S. states, regardless of your location.",
+      "Yes. All tanks are manufactured at our Suwanee, Georgia facility and shipped nationwide across the continental United States, coordinating freight logistics, oversize highway transport permits, and scheduled crane-unloading directly to your project job site.",
   },
   {
     question: "How long does a custom tank order take?",
     answer:
-      "Typical turnaround ranges from 6–12 weeks, depending on specifications and compliance requirements.",
+      "Typical fabrication lead time ranges from 6 to 12 weeks depending on tank capacity, geometry, steel plate availability, and required third-party certifications, with expedited production scheduling available for emergency municipal, utility, and industrial infrastructure replacements.",
   },
   {
     question: "Do you provide warranties or support post-sale?",
     answer:
-      "Yes—our products come with quality trust and often include performance-based assurances.",
+      "Yes. Metal Products Company backs all manufactured tanks with standard multi-year structural and coating performance warranties, providing complete technical documentation, PE-stamped installation engineering support, and direct factory replacement parts backed by over 80 years of American fabrication experience.",
   },
 ];
 

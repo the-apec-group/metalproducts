@@ -9,32 +9,32 @@ const faqs = [
     question:
       "What makes underground storage tanks different from aboveground ones?",
     answer:
-      "Underground tanks are engineered to endure soil pressure, shifting, and moisture exposure—built thicker and with protective coatings.",
+      "Underground storage tanks (USTs) are engineered to withstand subsurface soil overburden, hydrostatic groundwater pressure, and dynamic vehicular traffic loads, utilizing heavy-gauge steel construction, secondary containment walls, and specialized external corrosion protection systems.",
   },
   {
     question: "Are your tanks compliant with EPA regulations?",
     answer:
-      "Yes. Our tanks are manufactured to meet EPA requirements and local underground storage regulations.",
+      "Yes. Our underground tanks are fabricated to UL 58 and Steel Tank Institute (STI) standards, incorporating 360-degree secondary containment, continuous vacuum interstitial monitoring, and EPA 40 CFR Part 280 compliant leak-prevention barriers for complete regulatory compliance.",
   },
   {
     question: "Can I get a custom-sized underground tank?",
     answer:
-      "Yes. We offer custom engineering to match your site's capacity, layout, and regulatory needs.",
+      "Yes. Metal Products Company manufactures custom USTs with capacities ranging up to 50,000+ gallons, featuring customized multi-compartment dividers for multi-grade fuel storage, specialized manway riser heights, and site-tailored hold-down anchor lug locations.",
   },
   {
     question: "What materials are they made from?",
     answer:
-      "High-strength steel with advanced corrosion-resistant coatings to ensure durability underground.",
+      "We manufacture underground tanks using high-strength carbon steel paired with advanced corrosion mitigation options, including dielectric polyurethane coatings with sacrificial zinc anodes (STI-P3®) or high-density FRP fiberglass composite cladding (ACT-100® and ACT-100-U®).",
   },
   {
     question: "How do I inspect or monitor the tank after installation?",
     answer:
-      "We build in accessibility via inspection ports, making monitoring efficient and less invasive.",
+      "Our underground tanks integrate interstitial monitoring access ports that accommodate electronic liquid sensors, dry vacuum pressure gauges, or hydrostatic brine level sensors, allowing continuous non-destructive interstitial testing directly from grade level.",
   },
   {
     question: "Do you ship nationwide?",
     answer:
-      "Yes—manufactured in Georgia and delivered to facilities across the United States.",
+      "Yes. All underground storage tanks are manufactured at our Suwanee, Georgia facility and shipped directly to fueling stations, commercial depots, and government facilities nationwide, coordinated with heavy-haul trailers and site crane operators.",
   },
 ];
 

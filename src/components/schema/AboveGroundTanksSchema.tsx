@@ -32,8 +32,9 @@ export default function AboveGroundTankSchema() {
       {
         "@type": "LocalBusiness",
         "@id": "https://www.metalproductsusa.com#localbusiness",
+        additionalType: ["https://schema.org/Manufacturer"],
         name: "Metal Products Company",
-        url: "https://www.metalproductsusa.com/above-ground-tank",
+        url: "https://www.metalproductsusa.com/above-ground-tanks",
         telephone: "+1-770-945-8383",
         email: "sales@metalproductsusa.com",
         description:
@@ -50,12 +51,31 @@ export default function AboveGroundTankSchema() {
           postalCode: "30024",
           addressCountry: "US",
         },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 34.0534,
+          longitude: -84.0724,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+            ],
+            opens: "08:00",
+            closes: "17:00",
+          },
+        ],
         areaServed: [{ "@type": "Country", name: "United States" }],
         foundingDate: "1941",
         slogan: "Let's Talk — We've Been Building Trust Since 1941",
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": "https://www.metalproductsusa.com/above-ground-tank",
+          "@id": "https://www.metalproductsusa.com/above-ground-tanks",
         },
       },
       {
@@ -74,19 +94,19 @@ export default function AboveGroundTankSchema() {
           "High-quality above ground gas tanks built in the U.S. with corrosion-resistant coatings, customizable designs, and secure access features for safe fuel storage.",
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": "https://www.metalproductsusa.com/above-ground-tank",
+          "@id": "https://www.metalproductsusa.com/above-ground-tanks",
         },
       },
       {
         "@type": "FAQPage",
-        "@id": "https://www.metalproductsusa.com#faq",
+        "@id": "https://www.metalproductsusa.com/above-ground-tanks#faq",
         mainEntity: [
           {
             "@type": "Question",
             name: "What makes above ground tanks different from underground ones?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Above ground tanks are more accessible for inspection and maintenance, and do not require excavation.",
+              text: "Aboveground storage tanks (ASTs) are surface-installed storage systems governed by UL 142 and NFPA 30 standards, offering lower installation and inspection costs without site excavation, while underground tanks (USTs) maximize surface real estate and require corrosion-protected secondary containment.",
             },
           },
           {
@@ -94,7 +114,7 @@ export default function AboveGroundTankSchema() {
             name: "Are your tanks corrosion-resistant?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. They have specialized anti-corrosion coatings to endure harsh environmental conditions.",
+              text: "Yes. Our aboveground tanks feature grit-blasted commercial steel substrates coated with premium industrial epoxy primers and polyurethane topcoats, providing exceptional barrier protection against ultraviolet radiation, heavy rain, marine atmospheres, and harsh industrial chemical exposures.",
             },
           },
           {
@@ -102,7 +122,7 @@ export default function AboveGroundTankSchema() {
             name: "Can these tanks be customized?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, we manufacture tanks customized to specific capacity, footprint, and user requirements.",
+              text: "Yes. We engineer custom aboveground tanks in horizontal or vertical configurations, cylindrical or rectangular geometries, with tailored nozzle orientations, internal bulkheads for multi-fuel compartmentation, and integrated spill containment skids to fit exact facility layouts.",
             },
           },
           {
@@ -110,7 +130,7 @@ export default function AboveGroundTankSchema() {
             name: "Are they secure and tamper-resistant?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, our design includes locking fill ports and secure manways to enhance security.",
+              text: "Yes. Our aboveground tank designs incorporate lockable fill ports, emergency pressure-relief vents, anti-siphon valves, security manway covers, and optional tamper-resistant containment basin monitoring ports to safeguard stored fuel and fluids against unauthorized access and environmental leaks.",
             },
           },
           {
@@ -118,7 +138,7 @@ export default function AboveGroundTankSchema() {
             name: "How easy is maintenance?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Routine checks are simple thanks to access panels, inspection ports, and sight gauges.",
+              text: "Routine AST maintenance is simplified through ground-accessible interstitial leak detection ports, visual level sight gauges, flanged inspection manways, and dedicated water drain ports that allow visual EPA SPCC monthly compliance checks without specialized excavation equipment.",
             },
           },
           {
@@ -126,13 +146,13 @@ export default function AboveGroundTankSchema() {
             name: "Do you ship across the U.S.?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, we build in Georgia and ship tanks across the United States.",
+              text: "Yes. Metal Products Company ships manufactured aboveground tanks to commercial facilities, utility plants, and military installations throughout all 50 states, managing oversize highway route permits and carrier coordination from our Georgia fabrication headquarters.",
             },
           },
         ],
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": "https://www.metalproductsusa.com/above-ground-tank",
+          "@id": "https://www.metalproductsusa.com/above-ground-tanks",
         },
       },
     ],

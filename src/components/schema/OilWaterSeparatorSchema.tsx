@@ -32,6 +32,7 @@ export default function OilWaterSeparatorSchema() {
       {
         "@type": "LocalBusiness",
         "@id": "https://www.metalproductsusa.com#localbusiness",
+        additionalType: ["https://schema.org/Manufacturer"],
         name: "Metal Products Company",
         url: "https://www.metalproductsusa.com/oil-and-water-separator",
         telephone: "+1-770-945-8383",
@@ -50,6 +51,25 @@ export default function OilWaterSeparatorSchema() {
           postalCode: "30024",
           addressCountry: "US",
         },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 34.0534,
+          longitude: -84.0724,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+            ],
+            opens: "08:00",
+            closes: "17:00",
+          },
+        ],
         areaServed: [{ "@type": "Country", name: "United States" }],
         foundingDate: "1941",
         slogan: "Let's Talk — We've Been Building Trust Since 1941",
@@ -79,14 +99,14 @@ export default function OilWaterSeparatorSchema() {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://www.metalproductsusa.com#faq",
+        "@id": "https://www.metalproductsusa.com/oil-and-water-separator#faq",
         mainEntity: [
           {
             "@type": "Question",
             name: "What does an oil-water separator do?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "An oil-water separator removes oil, fuels, and hydrocarbons from wastewater or stormwater before discharge, ensuring compliance and environmental protection.",
+              text: "An oil-water separator removes free oils, petroleum hydrocarbons, and suspended solids from industrial wastewater and stormwater runoff using Stokes' Law gravitational buoyancy separation and high-efficiency oleophilic coalescing media packs before safe environmental discharge.",
             },
           },
           {
@@ -94,7 +114,7 @@ export default function OilWaterSeparatorSchema() {
             name: "Are your separators EPA-compliant?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, our separators are engineered to meet EPA SPCC and local stormwater compliance standards.",
+              text: "Yes. Our oil-water separators are engineered to achieve effluent hydrocarbon discharge concentrations of 5 to 10 ppm, satisfying EPA SPCC rule 40 CFR Part 112, Clean Water Act NPDES discharge permits, and municipal wastewater pre-treatment ordinances.",
             },
           },
           {
@@ -102,7 +122,7 @@ export default function OilWaterSeparatorSchema() {
             name: "Can you build a custom separator?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes, we manufacture custom separators tailored to specific flow and site requirements.",
+              text: "Yes. Metal Products Company custom-engineers oil-water separators tailored to your facility's peak storm runoff flow rates (GPM), specific influent hydrocarbon concentrations, gravity or pumped inlet configurations, and below-grade or aboveground operational layouts.",
             },
           },
           {
@@ -110,7 +130,7 @@ export default function OilWaterSeparatorSchema() {
             name: "What materials are used?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "The separators are constructed from high-quality steel with corrosion-resistant coatings for durability.",
+              text: "Our oil-water separators are fabricated from heavy-gauge structural carbon steel or stainless steel, protected internally and externally with high-build chemical-resistant epoxy linings that resist petroleum acids, abrasive sand grit, and harsh wastewater chemicals.",
             },
           },
           {
@@ -118,7 +138,15 @@ export default function OilWaterSeparatorSchema() {
             name: "Do you ship nationwide?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes. We manufacture in Georgia and ship oil-water separators to facilities across the U.S.",
+              text: "Yes. Metal Products Company manufactures and ships oil-water separators nationwide, serving commercial fleet maintenance depots, military airports, railroad yards, utility substations, and industrial manufacturing facilities throughout all 50 states from our Suwanee plant.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How often should it be maintained?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Routine visual inspections of sludge accumulation and oil layer thickness should be conducted monthly, while scheduled sludge pumping and coalescing media pack washdowns are typically performed semi-annually or quarterly depending on facility wastewater volumes.",
             },
           },
         ],

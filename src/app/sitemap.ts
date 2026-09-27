@@ -40,5 +40,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/resources`,
       lastModified: new Date(),
     },
+    {
+      url: `${baseUrl}/glossary`,
+      lastModified: new Date(),
+    },
   ];
 }

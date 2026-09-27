@@ -8,32 +8,32 @@ const faqs = [
   {
     question: "What makes above ground tanks different from underground ones?",
     answer:
-      "Above ground tanks are easier to access for inspection and service, and don't require excavation—perfect for tight sites or temporary setups.",
+      "Aboveground storage tanks (ASTs) are surface-installed storage systems governed by UL 142 and NFPA 30 standards, offering lower installation and inspection costs without site excavation, while underground tanks (USTs) maximize surface real estate and require corrosion-protected secondary containment.",
   },
   {
     question: "Are your tanks corrosion-resistant?",
     answer:
-      "Yes—each tank features durable anti-corrosion coatings designed to withstand weather, UV exposure, and industrial environments.",
+      "Yes. Our aboveground tanks feature grit-blasted commercial steel substrates coated with premium industrial epoxy primers and polyurethane topcoats, providing exceptional barrier protection against ultraviolet radiation, heavy rain, marine atmospheres, and harsh industrial chemical exposures.",
   },
   {
     question: "Can these tanks be customized?",
     answer:
-      "Absolutely. We manufacture to match your site's capacity, footprint, and usage requirements.",
+      "Yes. We engineer custom aboveground tanks in horizontal or vertical configurations, cylindrical or rectangular geometries, with tailored nozzle orientations, internal bulkheads for multi-fuel compartmentation, and integrated spill containment skids to fit exact facility layouts.",
   },
   {
     question: "Are they secure and tamper-resistant?",
     answer:
-      "Yes—locking fill ports and secure manways are part of our standard design to protect your investment.",
+      "Yes. Our aboveground tank designs incorporate lockable fill ports, emergency pressure-relief vents, anti-siphon valves, security manway covers, and optional tamper-resistant containment basin monitoring ports to safeguard stored fuel and fluids against unauthorized access and environmental leaks.",
   },
   {
     question: "How easy is maintenance?",
     answer:
-      "Very easy—clear access panels, inspection ports, and gauges make routine checks fast and safe.",
+      "Routine AST maintenance is simplified through ground-accessible interstitial leak detection ports, visual level sight gauges, flanged inspection manways, and dedicated water drain ports that allow visual EPA SPCC monthly compliance checks without specialized excavation equipment.",
   },
   {
     question: "Do you ship across the U.S.?",
     answer:
-      "Yes—we build in Georgia and deliver Across the United States, just like all our tanks.",
+      "Yes. Metal Products Company ships manufactured aboveground tanks to commercial facilities, utility plants, and military installations throughout all 50 states, managing oversize highway route permits and carrier coordination from our Georgia fabrication headquarters.",
   },
 ];
 

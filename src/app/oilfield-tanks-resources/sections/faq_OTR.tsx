@@ -8,32 +8,32 @@ const faqs = [
   {
     question: "Are your oilfield tanks safe for pressure use?",
     answer:
-      "Yes — pressure-safe features like sealed vents and reinforced construction are built into the design for harsh environments.",
+      "Yes. Our oilfield tanks are engineered with heavy-duty structural steel reinforcement, pressure-vacuum thief hatches, emergency vapor venting, and internal baffling to safely manage internal hydrostatic heads and volatile hydrocarbon vapors in remote extraction fields.",
   },
   {
     question: "Can these tanks withstand rough handling and transport?",
     answer:
-      "Absolutely. They're engineered with reinforced hulls and impact-resistant coatings for on-site mobility.",
+      "Yes. We build oilfield tanks with reinforced structural skid bases, heavy-wall rolled steel shells, heavy-duty lifting lugs, and high-impact exterior epoxy primers engineered to withstand repeated field winching, rough oilfield transport, and aggressive saline soils.",
   },
   {
     question: "Are they compliant with environmental safety standards?",
     answer:
-      "Yes — designed for spill containment and built to meet environmental protection standards in oilfield settings.",
+      "Yes. Our oilfield tanks integrate double-wall secondary containment or compatibility with certified steel containment berms, compliant thief hatches, and overfill prevention connections that fulfill EPA SPCC (40 CFR 112) and state oil and gas regulatory requirements.",
   },
   {
     question: "Can the tanks be customized for specific fluids or sizes?",
     answer:
-      "Yes. We manufacture custom configurations that fit capacity, chemical compatibility, and operational requirements.",
+      "Yes. We manufacture custom oilfield tanks tailored for crude oil stock, produced saltwater, drilling mud, frac fluids, and condensates, offering specialized internal baked phenolic or vinylester chemical linings resistant to H2S sour gas corrosion.",
   },
   {
     question: "What materials are used?",
     answer:
-      "Heavy-duty steel with corrosion-resistant finishes, along with optional coatings or insulation for extreme conditions.",
+      "We utilize ASTM-certified structural carbon steel with options for 304 or 316 stainless steel, finished with multi-coat anti-corrosive industrial epoxy systems, exterior polyurethane weather coats, and optional polyurethane foam thermal insulation for freezing climates.",
   },
   {
     question: "Is there a nationwide delivery?",
     answer:
-      "Yes — all tanks are built in Georgia and distributed across the U.S., wherever your operation is located.",
+      "Yes. Metal Products Company distributes oilfield tanks across all major U.S. production basins—including the Permian, Eagle Ford, Bakken, and Marcellus regions—with heavy-haul trucking coordination and direct oilfield job site delivery across the nation.",
   },
 ];
 

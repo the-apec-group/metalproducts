@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight, BookOpen } from "lucide-react";
 
 const ResourcesIntro: React.FC = () => {
   return (
@@ -66,6 +68,16 @@ const ResourcesIntro: React.FC = () => {
               library provides quick access to the technical documents and
               reference materials you need.
             </p>
+            <div className="pt-2">
+              <Link
+                href="/glossary"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#c62931] hover:bg-[#a91f27] text-white resi-mono text-xs uppercase tracking-widest font-bold rounded-sm transition-all duration-300 shadow-[0_4px_16px_rgba(198,41,49,0.25)] hover:shadow-none"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Technical Glossary & Definitions</span>
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </Link>
+            </div>
           </div>
         </motion.div>
       </div>
