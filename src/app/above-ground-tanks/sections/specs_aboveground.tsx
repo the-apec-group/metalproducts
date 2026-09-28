@@ -15,6 +15,7 @@ interface TankSpec {
   fireRating: string;
   applications: string;
   keyFeature: string;
+  href?: string;
 }
 
 const astSpecs: TankSpec[] = [
@@ -28,6 +29,7 @@ const astSpecs: TankSpec[] = [
     fireRating: "2-Hour Thermal (2,000°F)",
     applications: "Mission-critical backup power, commercial fleet fueling, municipal depots, aviation",
     keyFeature: "Ballistic & projectile impact tested; allows zero-clearance setback requirements",
+    href: "/above-ground-tanks/fireguard-ul-2085",
   },
   {
     model: "Flameshield®",
@@ -39,6 +41,7 @@ const astSpecs: TankSpec[] = [
     fireRating: "2-Hour Fire-Tested",
     applications: "Industrial diesel generator sub-bases, fleet fueling, fuel oil distribution",
     keyFeature: "Built-in secondary containment with interstitial vacuum/liquid monitoring ports",
+    href: "/above-ground-tanks/flameshield-ul-142",
   },
   {
     model: "UL-142 Double-Wall",
@@ -200,9 +203,19 @@ const Specs_AboveGround: React.FC = () => {
                     {/* Model */}
                     <td className="py-4 px-5 align-top">
                       <div className="flex items-center gap-2">
-                        <span className="ast-spec-display text-white text-lg font-bold uppercase tracking-wide group-hover:text-[#c62931] transition-colors">
-                          {spec.model}
-                        </span>
+                        {spec.href ? (
+                          <Link
+                            href={spec.href}
+                            className="ast-spec-display text-white text-lg font-bold uppercase tracking-wide hover:text-[#c62931] transition-colors inline-flex items-center gap-1.5"
+                          >
+                            {spec.model}
+                            <ChevronRight className="w-4 h-4 text-[#c62931]" />
+                          </Link>
+                        ) : (
+                          <span className="ast-spec-display text-white text-lg font-bold uppercase tracking-wide group-hover:text-[#c62931] transition-colors">
+                            {spec.model}
+                          </span>
+                        )}
                       </div>
                       {spec.trademark && (
                         <span className="inline-block mt-1 ast-spec-mono text-[10px] text-[#c62931] bg-[#c62931]/10 px-2 py-0.5 uppercase tracking-wider font-semibold border border-[#c62931]/20">
@@ -212,6 +225,15 @@ const Specs_AboveGround: React.FC = () => {
                       <p className="ast-spec-mono text-white/50 text-xs mt-1.5 leading-relaxed max-w-xs">
                         {spec.keyFeature}
                       </p>
+                      {spec.href && (
+                        <Link
+                          href={spec.href}
+                          className="inline-flex items-center gap-1 mt-2 text-[11px] ast-spec-mono text-[#c62931] hover:underline font-semibold uppercase tracking-wider"
+                        >
+                          View Model Specs
+                          <ChevronRight className="w-3 h-3" />
+                        </Link>
+                      )}
                     </td>
 
                     {/* Capacity */}

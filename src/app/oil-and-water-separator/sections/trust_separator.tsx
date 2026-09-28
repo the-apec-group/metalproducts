@@ -4,11 +4,24 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-const trustPoints = [
+const trustPoints: React.ReactNode[] = [
   "A proven record — American environmental engineering in Georgia since 1941",
   "Fabricated to UL 58 & UL 142 standards meeting EPA SPCC (40 CFR 112) and API 421 rules",
   "Active manufacturer membership in the Petroleum Equipment Institute (PEI)",
-  "Full engineering coordination and turnkey field support through The APEC Group network",
+  (
+    <span key="apec-sep">
+      Full engineering coordination and turnkey field support through{" "}
+      <a
+        href="https://www.theapecgroup.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#c62931] hover:underline font-semibold"
+      >
+        The APEC Group
+      </a>{" "}
+      fueling network.
+    </span>
+  ),
 ];
 
 const Trust_Separator: React.FC = () => {

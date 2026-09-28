@@ -21,6 +21,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
+      url: `${baseUrl}/above-ground-tanks/fireguard-ul-2085`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${baseUrl}/above-ground-tanks/flameshield-ul-142`,
+      lastModified: new Date(),
+    },
+    {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
     },
@@ -34,6 +42,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/underground-tanks`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${baseUrl}/underground-tanks/sti-p3`,
+      lastModified: new Date(),
+    },
+    {
+      url: `${baseUrl}/underground-tanks/act-100`,
       lastModified: new Date(),
     },
     {
