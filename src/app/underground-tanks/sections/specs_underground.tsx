@@ -15,6 +15,7 @@ interface UstSpec {
   warranty: string;
   applications: string;
   keyFeature: string;
+  href?: string;
 }
 
 const ustSpecs: UstSpec[] = [
@@ -28,6 +29,7 @@ const ustSpecs: UstSpec[] = [
     warranty: "30-Year STI Limited Warranty",
     applications: "Retail fueling stations, highway rest plazas, fleet dispatch centers, municipal facilities",
     keyFeature: "Pre-engineered cathodic protection with zinc or magnesium sacrificial anodes; zero external power needed",
+    href: "/underground-tanks/sti-p3",
   },
   {
     model: "ACT-100® Composite",
@@ -39,6 +41,7 @@ const ustSpecs: UstSpec[] = [
     warranty: "30-Year Structural & Corrosion Warranty",
     applications: "Aggressive corrosive soils, high stray current zones, commercial retail gas stations",
     keyFeature: "Seamless FRP cladding bonded directly to steel shell; zero anodes required; 100% spark tested",
+    href: "/underground-tanks/act-100",
   },
   {
     model: "ACT-100-U® Urethane",
@@ -192,9 +195,19 @@ const Specs_Underground: React.FC = () => {
                     {/* Model */}
                     <td className="py-4 px-5 align-top">
                       <div className="flex items-center gap-2">
-                        <span className="ust-spec-display text-white text-lg font-bold uppercase tracking-wide group-hover:text-[#c62931] transition-colors">
-                          {spec.model}
-                        </span>
+                        {spec.href ? (
+                          <Link
+                            href={spec.href}
+                            className="ust-spec-display text-white text-lg font-bold uppercase tracking-wide hover:text-[#c62931] transition-colors inline-flex items-center gap-1.5"
+                          >
+                            {spec.model}
+                            <ChevronRight className="w-4 h-4 text-[#c62931]" />
+                          </Link>
+                        ) : (
+                          <span className="ust-spec-display text-white text-lg font-bold uppercase tracking-wide group-hover:text-[#c62931] transition-colors">
+                            {spec.model}
+                          </span>
+                        )}
                       </div>
                       {spec.trademark && (
                         <span className="inline-block mt-1 ust-spec-mono text-[10px] text-[#c62931] bg-[#c62931]/10 px-2 py-0.5 uppercase tracking-wider font-semibold border border-[#c62931]/20">
@@ -204,6 +217,15 @@ const Specs_Underground: React.FC = () => {
                       <p className="ust-spec-mono text-white/50 text-xs mt-1.5 leading-relaxed max-w-xs">
                         {spec.keyFeature}
                       </p>
+                      {spec.href && (
+                        <Link
+                          href={spec.href}
+                          className="inline-flex items-center gap-1 mt-2 text-[11px] ust-spec-mono text-[#c62931] hover:underline font-semibold uppercase tracking-wider"
+                        >
+                          View Model Specs
+                          <ChevronRight className="w-3 h-3" />
+                        </Link>
+                      )}
                     </td>
 
                     {/* Capacity */}

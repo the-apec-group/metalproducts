@@ -3,7 +3,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const history = [
+interface HistoryItem {
+  period: string;
+  title: string;
+  text: React.ReactNode;
+}
+
+const history: HistoryItem[] = [
   {
     period: "1941–1945",
     title: "Founding and Early Years",
@@ -41,8 +47,30 @@ const history = [
   },
   {
     period: "2023–Today",
-    title: "New Ownership",
-    text: "In May 2023, after three generations of Gammage family ownership, Metal Products was acquired by Ali Husain. With new leadership came modernized protocols, expanded production efficiencies, and renewed enthusiasm. Today, our facilities are equipped with improved overhead cranes, highly trained staff, and streamlined production, enabling us to exceed customer expectations for quality and speed.",
+    title: "Fueling Network Alignment",
+    text: (
+      <span>
+        In May 2023, after three generations of Gammage family ownership, Metal Products was acquired by Ali Husain, aligning the company within{" "}
+        <a
+          href="https://www.theapecgroup.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#c62931] hover:underline font-semibold"
+        >
+          The APEC Group
+        </a>{" "}
+        fueling network alongside sister enterprise{" "}
+        <a
+          href="https://geopetroleum.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#c62931] hover:underline font-semibold"
+        >
+          Geo Petroleum
+        </a>
+        . This partnership bridges heavy industrial tank fabrication with turnkey equipment distribution, dispenser integration, and regulatory compliance.
+      </span>
+    ),
   },
 ];
 

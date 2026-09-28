@@ -4,11 +4,33 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-const trustPoints = [
+const trustPoints: React.ReactNode[] = [
   "A heritage of trust — American tank manufacturing in Georgia since 1941",
   "Licensed Steel Tank Institute (STI/SPFA) fabricator of Fireguard® (UL 2085) and Flameshield® (UL 142)",
   "Active manufacturer membership in the Petroleum Equipment Institute (PEI)",
-  "Engineered with Morrison Bros. Co. venting, OPW sumps, and turnkey installation via The APEC Group",
+  (
+    <span key="apec-geo">
+      Engineered with Morrison Bros. Co. venting, OPW sumps, and turnkey field installation coordinated via{" "}
+      <a
+        href="https://www.theapecgroup.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#c62931] hover:underline font-semibold"
+      >
+        The APEC Group
+      </a>{" "}
+      and{" "}
+      <a
+        href="https://geopetroleum.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#c62931] hover:underline font-semibold"
+      >
+        Geo Petroleum
+      </a>
+      .
+    </span>
+  ),
 ];
 
 const Trust_AboveGround: React.FC = () => {

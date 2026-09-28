@@ -4,11 +4,33 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-const trustPoints = [
+const trustPoints: React.ReactNode[] = [
   "Heritage of trust — American petroleum tank engineering in Georgia since 1941",
   "Licensed Steel Tank Institute (STI/SPFA) manufacturer of STI-P3®, ACT-100®, and Elutron® UST systems",
   "Fabricated to UL 58 & UL 1746 standards meeting EPA 40 CFR Part 280 and NFPA 30 rules",
-  "Active PEI manufacturer member with turnkey installation coordination via The APEC Group",
+  (
+    <span key="apec-geo-ust">
+      Active PEI manufacturer member with turnkey installation and compliance testing coordinated via{" "}
+      <a
+        href="https://www.theapecgroup.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#c62931] hover:underline font-semibold"
+      >
+        The APEC Group
+      </a>{" "}
+      and{" "}
+      <a
+        href="https://geopetroleum.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[#c62931] hover:underline font-semibold"
+      >
+        Geo Petroleum
+      </a>
+      .
+    </span>
+  ),
 ];
 
 const Trust_Underground: React.FC = () => {
