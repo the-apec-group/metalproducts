@@ -115,7 +115,7 @@ export default function ContactForm() {
             placeholder="Your Name"
             value={formData.name}
             onChange={handleChange}
-            className="cf-mono cf-input w-full bg-transparent outline-none py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
+            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
             required
           />
         </div>
@@ -130,7 +130,7 @@ export default function ContactForm() {
             placeholder="Email Address"
             value={formData.email}
             onChange={handleChange}
-            className="cf-mono cf-input w-full bg-transparent outline-none py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
+            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
             required
           />
         </div>
@@ -145,7 +145,7 @@ export default function ContactForm() {
             placeholder="Phone Number"
             value={formData.phone}
             onChange={handleChange}
-            className="cf-mono cf-input w-full bg-transparent outline-none py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
+            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
           />
         </div>
         <div>
@@ -159,7 +159,7 @@ export default function ContactForm() {
             value={formData.message}
             onChange={handleChange}
             rows={4}
-            className="cf-mono cf-input w-full bg-transparent outline-none py-3 text-[#1a1a1a] text-sm placeholder-[#999] resize-none"
+            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999] resize-none"
             required
           />
         </div>

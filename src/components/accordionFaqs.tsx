@@ -88,10 +88,10 @@ const Accordion: React.FC<AccordionProps> = ({ items, title, variant = 'light' }
             >
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full flex justify-between items-start text-left focus:outline-none transition-all duration-300 gap-4"
+                className="w-full flex justify-between items-start text-left focus:outline-hidden transition-all duration-300 gap-4"
               >
                 <div className="flex items-start gap-4">
-                  <span className="faq-mono text-[#c62931] text-xs tracking-widest pt-1 flex-shrink-0">
+                  <span className="faq-mono text-[#c62931] text-xs tracking-widest pt-1 shrink-0">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <h3
@@ -103,7 +103,7 @@ const Accordion: React.FC<AccordionProps> = ({ items, title, variant = 'light' }
                   </h3>
                 </div>
                 <ChevronDown
-                  className={`w-5 h-5 flex-shrink-0 mt-1 transition-transform duration-300 ${
+                  className={`w-5 h-5 shrink-0 mt-1 transition-transform duration-300 ${
                     isActive
                       ? 'text-[#c62931] rotate-180'
                       : 'text-[#888]'

@@ -54,8 +54,8 @@ const FAQSectionContact: React.FC = () => {
       <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#c62931] opacity-[0.08] blur-[80px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
 
       <motion.div
         initial={{ opacity: 0, y: 36 }}

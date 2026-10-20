@@ -257,8 +257,8 @@ const ResourcesMain: React.FC = () => {
       `}</style>
 
       <div className="absolute inset-0 resm-paper-grid pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col md:flex-row md:gap-16 px-6 md:px-16">
         {/* --- Sidebar --- */}
@@ -315,7 +315,7 @@ const ResourcesMain: React.FC = () => {
                   fill
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
                 <div className="absolute bottom-6 left-6">
                   <span className="resm-mono text-[#c62931] text-xs tracking-widest uppercase">
                     Resources

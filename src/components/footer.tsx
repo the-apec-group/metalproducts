@@ -15,7 +15,7 @@ const FooterNew: React.FC = () => {
       <div className="absolute inset-0 ft-paper-grid pointer-events-none" />
 
       {/* Top Accent Line */}
-      <div className="h-[2px] bg-gradient-to-r from-[#c62931] via-[#c62931]/50 to-transparent" />
+      <div className="h-[2px] bg-linear-to-r from-[#c62931] via-[#c62931]/50 to-transparent" />
 
       {/* Main Content */}
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16 py-20 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 items-start text-center md:text-left">
@@ -92,7 +92,7 @@ const FooterNew: React.FC = () => {
       </div>
 
       {/* Divider Line */}
-      <div className="border-t border-white/[0.06]" />
+      <div className="border-t border-white/6" />
 
       {/* Bottom Bar */}
       <div className="relative z-10 bg-[#0a0a0a] py-6">
@@ -142,7 +142,7 @@ const FooterNew: React.FC = () => {
           >
             <span
               aria-hidden
-              className="relative flex h-2.5 w-2.5 flex-shrink-0"
+              className="relative flex h-2.5 w-2.5 shrink-0"
             >
               <span className="absolute inline-flex h-full w-full animate-ping bg-[#FF3800] opacity-40" />
               <span className="relative inline-flex h-2.5 w-2.5 bg-[#FF3800] transition-transform duration-300 group-hover:scale-125" />

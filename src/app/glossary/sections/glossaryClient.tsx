@@ -402,7 +402,7 @@ export default function GlossaryClient() {
           </p>
 
           {/* Search & Filter Bar */}
-          <div className="bg-white/80 backdrop-blur-md p-6 border border-black/10 shadow-[0_4px_24px_rgba(0,0,0,0.06)] rounded-sm max-w-4xl">
+          <div className="bg-white/80 backdrop-blur-md p-6 border border-black/10 shadow-[0_4px_24px_rgba(0,0,0,0.06)] rounded-xs max-w-4xl">
             <div className="relative mb-5">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#888]" />
               <input
@@ -410,7 +410,7 @@ export default function GlossaryClient() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search terms, standards (e.g. UL 142, SPCC, Fireguard, UST)..."
-                className="w-full pl-12 pr-4 py-3.5 bg-[#f7f4f0] border border-black/15 text-sm glo-mono focus:outline-none focus:border-[#c62931] transition-colors rounded-sm text-[#1a1a1a]"
+                className="w-full pl-12 pr-4 py-3.5 bg-[#f7f4f0] border border-black/15 text-sm glo-mono focus:outline-hidden focus:border-[#c62931] transition-colors rounded-xs text-[#1a1a1a]"
               />
               {searchQuery && (
                 <button
@@ -430,9 +430,9 @@ export default function GlossaryClient() {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-4 py-2 text-xs uppercase tracking-[0.1em] glo-mono transition-all rounded-sm border ${
+                    className={`px-4 py-2 text-xs uppercase tracking-widest glo-mono transition-all rounded-xs border ${
                       isActive
-                        ? "bg-[#c62931] text-white border-[#c62931] shadow-sm"
+                        ? "bg-[#c62931] text-white border-[#c62931] shadow-xs"
                         : "bg-white text-[#555] border-black/10 hover:border-[#c62931]/40 hover:text-[#1a1a1a]"
                     }`}
                   >
@@ -537,7 +537,7 @@ export default function GlossaryClient() {
           </div>
 
           {filteredTerms.length === 0 ? (
-            <div className="py-16 text-center bg-white border border-black/10 p-8 rounded-sm">
+            <div className="py-16 text-center bg-white border border-black/10 p-8 rounded-xs">
               <p className="glo-mono text-sm text-[#777] mb-4">
                 No technical terms matched your search for &quot;{searchQuery}&quot;.
               </p>
@@ -546,7 +546,7 @@ export default function GlossaryClient() {
                   setSearchQuery("");
                   setSelectedCategory("all");
                 }}
-                className="px-4 py-2 bg-[#c62931] text-white text-xs uppercase glo-mono tracking-widest rounded-sm"
+                className="px-4 py-2 bg-[#c62931] text-white text-xs uppercase glo-mono tracking-widest rounded-xs"
               >
                 Reset Filters
               </button>
@@ -557,12 +557,12 @@ export default function GlossaryClient() {
                 <article
                   key={term.id}
                   id={term.id}
-                  className="bg-white border border-black/10 hover:border-[#c62931]/50 transition-all duration-300 p-8 shadow-sm flex flex-col justify-between relative group"
+                  className="bg-white border border-black/10 hover:border-[#c62931]/50 transition-all duration-300 p-8 shadow-xs flex flex-col justify-between relative group"
                 >
                   <div>
                     {/* Top Row: Code Badge & Standard Tag */}
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="px-2.5 py-1 bg-[#c62931]/10 text-[#c62931] font-bold glo-mono text-xs uppercase tracking-wider rounded-sm">
+                      <span className="px-2.5 py-1 bg-[#c62931]/10 text-[#c62931] font-bold glo-mono text-xs uppercase tracking-wider rounded-xs">
                         {term.code}
                       </span>
                       <span className="text-[11px] glo-mono text-[#888] uppercase tracking-wide">
@@ -586,7 +586,7 @@ export default function GlossaryClient() {
                     <div className="space-y-2 mb-6">
                       {term.keySpecs.map((spec, sIdx) => (
                         <div key={sIdx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#c62931] mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#c62931] mt-0.5 shrink-0" />
                           <span className="text-xs text-[#666] glo-mono leading-5">
                             {spec}
                           </span>
@@ -630,7 +630,7 @@ export default function GlossaryClient() {
 
       {/* CTA Section */}
       <section className="py-20 bg-[#111] text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/80 pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/80 via-transparent to-black/80 pointer-events-none" />
         <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <span className="glo-mono text-[#c62931] text-xs tracking-[0.4em] uppercase font-bold">
@@ -645,7 +645,7 @@ export default function GlossaryClient() {
           </div>
           <Link
             href="/contact"
-            className="px-8 py-4 bg-[#c62931] hover:bg-[#a91f27] text-white glo-display font-bold uppercase tracking-wider text-base transition-colors flex-shrink-0 flex items-center gap-2"
+            className="px-8 py-4 bg-[#c62931] hover:bg-[#a91f27] text-white glo-display font-bold uppercase tracking-wider text-base transition-colors shrink-0 flex items-center gap-2"
           >
             Request Technical Quote <ArrowRight className="w-4 h-4" />
           </Link>

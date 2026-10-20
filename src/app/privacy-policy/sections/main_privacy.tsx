@@ -17,7 +17,7 @@ import {
 
 const sections = [
   {
-    icon: <Eye className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <Eye className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Information We Collect",
     content: (
       <div className="space-y-6">
@@ -39,9 +39,9 @@ const sections = [
             ].map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 border-t border-black/[0.06] pt-3"
+                className="flex items-start gap-3 border-t border-black/6 pt-3"
               >
-                <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                 <span className="priv-mono text-[#555] text-sm">{item}</span>
               </div>
             ))}
@@ -63,9 +63,9 @@ const sections = [
             ].map((item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 border-t border-black/[0.06] pt-3"
+                className="flex items-start gap-3 border-t border-black/6 pt-3"
               >
-                <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                 <span className="priv-mono text-[#555] text-sm">{item}</span>
               </div>
             ))}
@@ -78,7 +78,7 @@ const sections = [
     ),
   },
   {
-    icon: <ShieldCheck className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <ShieldCheck className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "How We Use Your Information",
     content: (
       <>
@@ -94,9 +94,9 @@ const sections = [
           ].map((item, i) => (
             <div
               key={i}
-              className="flex items-start gap-3 border-t border-black/[0.06] pt-3"
+              className="flex items-start gap-3 border-t border-black/6 pt-3"
             >
-              <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+              <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
               <span className="priv-mono text-[#555] text-sm">{item}</span>
             </div>
           ))}
@@ -108,7 +108,7 @@ const sections = [
     ),
   },
   {
-    icon: <Share2 className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <Share2 className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Sharing of Information",
     content: (
       <>
@@ -122,9 +122,9 @@ const sections = [
           ].map((item, i) => (
             <div
               key={i}
-              className="flex items-start gap-3 border-t border-black/[0.06] pt-3"
+              className="flex items-start gap-3 border-t border-black/6 pt-3"
             >
-              <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+              <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
               <span className="priv-mono text-[#555] text-sm">{item}</span>
             </div>
           ))}
@@ -136,7 +136,7 @@ const sections = [
     ),
   },
   {
-    icon: <Cookie className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <Cookie className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Cookies",
     content: (
       <>
@@ -151,9 +151,9 @@ const sections = [
           ].map((item, i) => (
             <div
               key={i}
-              className="flex items-start gap-3 border-t border-black/[0.06] pt-3"
+              className="flex items-start gap-3 border-t border-black/6 pt-3"
             >
-              <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+              <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
               <span className="priv-mono text-[#555] text-sm">{item}</span>
             </div>
           ))}
@@ -165,7 +165,7 @@ const sections = [
     ),
   },
   {
-    icon: <Lock className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <Lock className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Data Security",
     content: (
       <p className="priv-mono text-[#555] text-sm leading-7">
@@ -175,7 +175,7 @@ const sections = [
     ),
   },
   {
-    icon: <Globe className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <Globe className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Third-Party Links",
     content: (
       <p className="priv-mono text-[#555] text-sm leading-7">
@@ -185,7 +185,7 @@ const sections = [
     ),
   },
   {
-    icon: <UserCheck className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <UserCheck className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Your Rights",
     content: (
       <>
@@ -197,9 +197,9 @@ const sections = [
             (item, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 border-t border-black/[0.06] pt-3"
+                className="flex items-start gap-3 border-t border-black/6 pt-3"
               >
-                <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                 <span className="priv-mono text-[#555] text-sm">{item}</span>
               </div>
             ),
@@ -212,7 +212,7 @@ const sections = [
     ),
   },
   {
-    icon: <RefreshCw className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <RefreshCw className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Changes to This Policy",
     content: (
       <p className="priv-mono text-[#555] text-sm leading-7">
@@ -222,7 +222,7 @@ const sections = [
     ),
   },
   {
-    icon: <Mail className="w-5 h-5 text-[#c62931] flex-shrink-0" />,
+    icon: <Mail className="w-5 h-5 text-[#c62931] shrink-0" />,
     title: "Contact Us",
     content: (
       <div className="priv-mono text-[#555] text-sm leading-7 space-y-2">
@@ -271,8 +271,8 @@ const PrivacyContent: React.FC = () => {
       <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#c62931] opacity-[0.05] blur-[80px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         {/* Section Header */}
@@ -306,7 +306,7 @@ const PrivacyContent: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="border-t-2 border-[#c62931] bg-white p-8 shadow-sm mb-12"
+          className="border-t-2 border-[#c62931] bg-white p-8 shadow-xs mb-12"
         >
           <p className="priv-mono text-[#555] text-sm leading-8">
             <span className="text-[#c62931] font-bold">Metal Products USA</span>{" "}
@@ -337,7 +337,7 @@ const PrivacyContent: React.FC = () => {
                 delay: i * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="border-t-2 border-[#c62931] bg-white p-8 shadow-sm"
+              className="border-t-2 border-[#c62931] bg-white p-8 shadow-xs"
             >
               <div className="flex items-center gap-3 mb-4">
                 {section.icon}

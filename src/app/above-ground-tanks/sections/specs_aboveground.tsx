@@ -93,7 +93,7 @@ const Specs_AboveGround: React.FC = () => {
     : astSpecs.filter(s => s.ulStandard.includes(selectedStandard));
 
   return (
-    <section className="relative bg-[#111] py-28 overflow-hidden text-white border-t border-white/[0.08]" id="technical-specifications">
+    <section className="relative bg-[#111] py-28 overflow-hidden text-white border-t border-white/8" id="technical-specifications">
       <style>{`
         .ast-spec-display { font-family: var(--font-oswald), sans-serif; }
         .ast-spec-mono    { font-family: var(--font-space-mono), monospace; }
@@ -168,12 +168,12 @@ const Specs_AboveGround: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="border border-white/10 bg-[#161616]/90 backdrop-blur-sm overflow-hidden"
+          className="border border-white/10 bg-[#161616]/90 backdrop-blur-xs overflow-hidden"
         >
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[980px]">
               <thead>
-                <tr className="border-b border-white/15 bg-white/[0.03]">
+                <tr className="border-b border-white/15 bg-white/3">
                   <th className="py-4 px-5 ast-spec-mono text-xs uppercase tracking-wider text-[#c62931] font-semibold">
                     Tank Model & License
                   </th>
@@ -194,11 +194,11 @@ const Specs_AboveGround: React.FC = () => {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-white/6">
                 {filteredSpecs.map((spec, idx) => (
                   <tr 
                     key={idx}
-                    className="hover:bg-white/[0.02] transition-colors duration-150 group"
+                    className="hover:bg-white/2 transition-colors duration-150 group"
                   >
                     {/* Model */}
                     <td className="py-4 px-5 align-top">
@@ -279,9 +279,9 @@ const Specs_AboveGround: React.FC = () => {
           </div>
 
           {/* Table Footer Callout */}
-          <div className="border-t border-white/10 p-5 bg-white/[0.02] flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="border-t border-white/10 p-5 bg-white/2 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#c62931] flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#c62931] shrink-0" />
               <p className="ast-spec-mono text-xs text-white/70 leading-relaxed">
                 Need customized nozzle configurations, internal compartment baffles, or Morrison Bros. vents? 
                 All tanks are custom-fabricated to order.
@@ -289,7 +289,7 @@ const Specs_AboveGround: React.FC = () => {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 ast-spec-mono text-xs text-white bg-[#c62931] hover:bg-[#a91f27] px-4 py-2 uppercase tracking-wider font-semibold transition-colors flex-shrink-0"
+              className="inline-flex items-center gap-2 ast-spec-mono text-xs text-white bg-[#c62931] hover:bg-[#a91f27] px-4 py-2 uppercase tracking-wider font-semibold transition-colors shrink-0"
             >
               Request Custom Quote
               <ChevronRight className="w-3.5 h-3.5" />

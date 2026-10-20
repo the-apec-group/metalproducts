@@ -26,8 +26,8 @@ const ContactIntro: React.FC = () => {
       <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-[#c62931] opacity-[0.05] blur-[80px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <motion.div
@@ -93,7 +93,7 @@ const ContactIntro: React.FC = () => {
                 { val: "100%", label: "US Made" },
                 { val: "24hr", label: "Response" },
               ].map(({ val, label }) => (
-                <div key={label} className="border-t border-black/[0.08] pt-4">
+                <div key={label} className="border-t border-black/8 pt-4">
                   <div className="ci-display text-[#1a1a1a] text-2xl font-semibold leading-none">
                     {val}
                   </div>

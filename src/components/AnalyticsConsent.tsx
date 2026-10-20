@@ -30,7 +30,7 @@ export default function AnalyticsConsent() {
     <>
       {/* Cookie Consent Banner */}
       {consentGiven === null && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-[9999] p-6 px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-9999 p-6 px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-700 font-sans max-w-4xl">
             We use analytics cookies to understand website traffic and improve your experience. 
             By clicking &quot;Accept&quot;, you consent to our use of these tracking technologies.

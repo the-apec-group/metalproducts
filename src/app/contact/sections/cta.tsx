@@ -94,8 +94,8 @@ const CTA: React.FC = () => {
       <div className="absolute bottom-0 right-0 w-[480px] h-[480px] bg-[#c62931] opacity-[0.12] blur-[100px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         {/* Section header */}
@@ -104,7 +104,7 @@ const CTA: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="mb-16 border-b border-white/[0.08] pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
+          className="mb-16 border-b border-white/8 pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
         >
           <div>
             <div className="flex items-center gap-3 mb-5">
@@ -147,7 +147,7 @@ const CTA: React.FC = () => {
                   key={label}
                   className="cta-c-contact-item flex items-start gap-6"
                 >
-                  <span className="cta-c-mono text-[#c62931] text-[10px] tracking-widest uppercase w-16 flex-shrink-0 pt-0.5">
+                  <span className="cta-c-mono text-[#c62931] text-[10px] tracking-widest uppercase w-16 shrink-0 pt-0.5">
                     {label}
                   </span>
                   {href ? (
@@ -197,7 +197,7 @@ const CTA: React.FC = () => {
                 { val: "100%", label: "American Made" },
                 { val: "1941", label: "Est." },
               ].map(({ val, label }) => (
-                <div key={label} className="border-t border-white/[0.08] pt-4">
+                <div key={label} className="border-t border-white/8 pt-4">
                   <div className="cta-c-display text-white text-2xl font-semibold leading-none">
                     {val}
                   </div>
