@@ -21,8 +21,8 @@ const Team_About: React.FC = () => {
       `}</style>
 
       <div className="absolute inset-0 tm-paper-grid pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <motion.div
@@ -51,7 +51,7 @@ const Team_About: React.FC = () => {
           </div>
 
           {/* Image */}
-          <div className="relative overflow-hidden rounded-sm">
+          <div className="relative overflow-hidden rounded-xs">
             <div className="relative w-full h-[400px] md:h-[500px]">
               <Image
                 src="/images/about/Team_About.webp"
@@ -61,7 +61,7 @@ const Team_About: React.FC = () => {
                 className="object-cover hover:scale-[1.02] transition-transform duration-700"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 bg-[#c62931] px-3 py-1">
                 <span className="tm-mono text-white text-xs tracking-[0.4em] uppercase">
                   Metal Products USA

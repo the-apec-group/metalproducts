@@ -117,8 +117,8 @@ const StiP3Page: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-28 overflow-hidden border-b border-white/[0.08]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#c62931]/15 via-transparent to-transparent pointer-events-none" />
+      <section className="relative py-20 lg:py-28 overflow-hidden border-b border-white/8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-[#c62931]/15 via-transparent to-transparent pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
           {/* Breadcrumbs */}
@@ -167,7 +167,7 @@ const StiP3Page: React.FC = () => {
       </section>
 
       {/* Triple Protection Architecture */}
-      <section className="py-20 bg-[#161616] border-b border-white/[0.08]">
+      <section className="py-20 bg-[#161616] border-b border-white/8">
         <div className="max-w-[1440px] mx-auto px-6 md:px-16">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="font-mono text-[#c62931] text-xs uppercase tracking-[0.3em] block mb-2">
@@ -221,7 +221,7 @@ const StiP3Page: React.FC = () => {
               STI-P3® Underground Parameters
             </h3>
 
-            <div className="border border-white/10 divide-y divide-white/[0.08] bg-[#161616]">
+            <div className="border border-white/10 divide-y divide-white/8 bg-[#161616]">
               {specs.map((s, i) => (
                 <div key={i} className="flex justify-between items-center p-4 text-xs font-mono">
                   <span className="text-white/60">{s.label}</span>
@@ -251,19 +251,19 @@ const StiP3Page: React.FC = () => {
               </h3>
               <ul className="space-y-3 font-mono text-xs text-white/70">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Retail petroleum gas stations & convenience store chains (C-stores)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Highway commercial truck stops, travel plazas, and rest facilities</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Alternative fuels: Ethanol blends (E10, E15, E85), biodiesel (B20, B100), and DEF</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Government, municipal, and public transit bus/train maintenance facilities</span>
                 </li>
               </ul>

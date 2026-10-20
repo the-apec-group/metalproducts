@@ -27,8 +27,8 @@ const MainContact: React.FC = () => {
       <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#c62931] opacity-[0.05] blur-[80px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16 flex flex-col xl:flex-row items-start gap-20">
         {/* Left: Text Content */}
@@ -37,7 +37,7 @@ const MainContact: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="w-full xl:w-[48%] flex-shrink-0"
+          className="w-full xl:w-[48%] shrink-0"
         >
           {/* Eyebrow */}
           <div className="flex items-center gap-3 mb-6">
@@ -82,7 +82,7 @@ const MainContact: React.FC = () => {
               { val: "100%", label: "US Made" },
               { val: "∞", label: "Industries" },
             ].map(({ val, label }) => (
-              <div key={label} className="border-t border-black/[0.08] pt-4">
+              <div key={label} className="border-t border-black/8 pt-4">
                 <div className="mc-display text-[#1a1a1a] text-3xl font-semibold leading-none">
                   {val}
                 </div>
@@ -104,7 +104,7 @@ const MainContact: React.FC = () => {
         >
           <div
             id="ContactPageForm"
-            className="relative bg-white rounded-sm shadow-lg p-8 md:p-10 lg:p-12 scroll-mt-24 border-t-2 border-[#c62931]"
+            className="relative bg-white rounded-xs shadow-lg p-8 md:p-10 lg:p-12 scroll-mt-24 border-t-2 border-[#c62931]"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-5 h-px bg-[#c62931]" />

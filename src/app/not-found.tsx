@@ -25,14 +25,14 @@ export default function NotFound() {
 
       <div className="relative w-full max-w-5xl text-center">
         {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-red-600/30 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-red-600 backdrop-blur">
+        <div className="inline-flex items-center gap-2 rounded-full border border-red-600/30 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-red-600 backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
           Error 404
         </div>
 
         {/* Big code */}
         <h1 className="font-display mt-8 select-none font-bold leading-none tracking-tight text-gray-900 text-[clamp(7rem,24vw,20rem)] py-[0.08em]">
-          <span className="bg-gradient-to-b from-gray-900 via-gray-800 to-gray-500 bg-clip-text text-transparent">
+          <span className="bg-linear-to-b from-gray-900 via-gray-800 to-gray-500 bg-clip-text text-transparent">
             404
           </span>
         </h1>
@@ -55,14 +55,14 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 rounded-full bg-red-600 px-7 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-lg shadow-red-600/20 transition-all duration-300 hover:bg-red-700 hover:shadow-xl hover:shadow-red-600/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
+            className="group inline-flex items-center gap-2 rounded-full bg-red-600 px-7 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-lg shadow-red-600/20 transition-all duration-300 hover:bg-red-700 hover:shadow-xl hover:shadow-red-600/30 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
           >
             <Home className="h-4 w-4" />
             Return Home
           </Link>
           <Link
             href="/above-ground-tanks"
-            className="group inline-flex items-center gap-2 rounded-full border-2 border-gray-900 bg-transparent px-7 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-gray-900 transition-all duration-300 hover:bg-gray-900 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
+            className="group inline-flex items-center gap-2 rounded-full border-2 border-gray-900 bg-transparent px-7 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-gray-900 transition-all duration-300 hover:bg-gray-900 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
           >
             Browse Tanks
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

@@ -95,7 +95,7 @@ const History: React.FC = () => {
       </div>
 
       {/* Top border rule */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-[#c62931]/50 via-black/[0.06] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-[#c62931]/50 via-black/6 to-transparent" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-16 flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
         {/* ── Left: Image ── */}
@@ -104,7 +104,7 @@ const History: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full lg:w-1/2 flex-shrink-0"
+          className="w-full lg:w-1/2 shrink-0"
         >
           <div className="relative">
             {/* Offset red frame */}
@@ -119,7 +119,7 @@ const History: React.FC = () => {
                 className="object-cover w-full"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
             </div>
 
             {/* Year pill overlaid on image */}
@@ -163,7 +163,7 @@ const History: React.FC = () => {
           </h2>
 
           {/* Rule */}
-          <div className="h-px w-40 bg-gradient-to-r from-[#c62931] to-transparent h-rule-anim mb-8" />
+          <div className="h-px w-40 bg-linear-to-r from-[#c62931] to-transparent h-rule-anim mb-8" />
 
           {/* Body — timeline node */}
           <div className="relative">
@@ -191,7 +191,7 @@ const History: React.FC = () => {
       </div>
 
       {/* Bottom border rule */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-black/[0.06] to-[#c62931]/40" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-black/6 to-[#c62931]/40" />
     </section>
   );
 };

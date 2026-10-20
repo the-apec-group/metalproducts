@@ -35,8 +35,8 @@ const Features_Separator: React.FC = () => {
 
       <div className="absolute inset-0 sepft-paper-grid pointer-events-none" />
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#c62931] opacity-[0.08] blur-[100px] pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <motion.div
@@ -74,11 +74,11 @@ const Features_Separator: React.FC = () => {
               className="sepft-card pt-5 pb-4"
             >
               <div className="flex items-start gap-4">
-                <span className="sepft-mono text-[#c62931] text-xs tracking-widest pt-1 flex-shrink-0">
+                <span className="sepft-mono text-[#c62931] text-xs tracking-widest pt-1 shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="flex items-start gap-3">
-                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                   <p className="sepft-mono text-white/70 text-sm leading-7">
                     {feature}
                   </p>

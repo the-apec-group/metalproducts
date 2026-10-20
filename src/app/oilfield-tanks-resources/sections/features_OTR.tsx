@@ -39,8 +39,8 @@ const Features_OTR: React.FC = () => {
 
       <div className="absolute inset-0 otrf-paper-grid pointer-events-none" />
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#c62931] opacity-[0.08] blur-[100px] pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <div className="grid lg:grid-cols-2 gap-16">
@@ -67,7 +67,7 @@ const Features_OTR: React.FC = () => {
                   key={i}
                   className="flex items-start gap-3 border-l-2 border-white/10 pl-4 py-2 hover:border-[#c62931]/50 transition-colors"
                 >
-                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                   <span className="otrf-mono text-white/70 text-sm leading-relaxed">
                     {feature}
                   </span>
@@ -99,7 +99,7 @@ const Features_OTR: React.FC = () => {
                   key={i}
                   className="flex items-start gap-3 border-l-2 border-white/10 pl-4 py-2 hover:border-[#c62931]/50 transition-colors"
                 >
-                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                   <span className="otrf-mono text-white/70 text-sm leading-relaxed">
                     {feature}
                   </span>

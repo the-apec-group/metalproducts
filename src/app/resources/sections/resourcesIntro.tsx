@@ -23,8 +23,8 @@ const ResourcesIntro: React.FC = () => {
 
       <div className="absolute inset-0 resi-paper-grid pointer-events-none" />
       <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#c62931] opacity-[0.05] blur-[80px] pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <motion.div
@@ -71,7 +71,7 @@ const ResourcesIntro: React.FC = () => {
             <div className="pt-2">
               <Link
                 href="/glossary"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#c62931] hover:bg-[#a91f27] text-white resi-mono text-xs uppercase tracking-widest font-bold rounded-sm transition-all duration-300 shadow-[0_4px_16px_rgba(198,41,49,0.25)] hover:shadow-none"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#c62931] hover:bg-[#a91f27] text-white resi-mono text-xs uppercase tracking-widest font-bold rounded-xs transition-all duration-300 shadow-[0_4px_16px_rgba(198,41,49,0.25)] hover:shadow-none"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Technical Glossary & Definitions</span>

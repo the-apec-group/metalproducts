@@ -67,11 +67,11 @@ const Header: React.FC = () => {
       } ${
         scrolled
           ? "bg-[#f7f4f0]/95 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.08)]"
-          : "bg-[#f7f4f0]/80 backdrop-blur-sm"
+          : "bg-[#f7f4f0]/80 backdrop-blur-xs"
       }`}
     >
       {/* Top accent line */}
-      <div className="h-[3px] bg-gradient-to-r from-[#a91f27] via-[#a91f27] to-[#a91f27]/30" />
+      <div className="h-[3px] bg-linear-to-r from-[#a91f27] via-[#a91f27] to-[#a91f27]/30" />
 
       {/* Desktop Header */}
       <div className="hidden md:flex items-center justify-between max-w-[1440px] mx-auto px-8 lg:px-16 py-3">
@@ -118,7 +118,7 @@ const Header: React.FC = () => {
                     {label}
                   </Link>
                   <button
-                    className={`ml-1.5 p-1 rounded-sm focus:outline-none focus:ring-2 focus:ring-[#a91f27]/50 transition-colors duration-300 ${
+                    className={`ml-1.5 p-1 rounded-xs focus:outline-hidden focus:ring-2 focus:ring-[#a91f27]/50 transition-colors duration-300 ${
                       isTanksActive ? "text-[#a91f27]" : "text-[#1a1a1a] hover:text-[#a91f27]"
                     }`}
                     onClick={(e) => {
@@ -157,7 +157,7 @@ const Header: React.FC = () => {
                             <Link
                               key={path}
                               href={path}
-                              className={`hd-dropdown-item hd-display block px-5 py-3 text-sm font-medium uppercase tracking-[0.1em] transition-all duration-200 ${
+                              className={`hd-dropdown-item hd-display block px-5 py-3 text-sm font-medium uppercase tracking-widest transition-all duration-200 ${
                                 isItemActive
                                   ? "active text-[#a91f27]"
                                   : "text-[#1a1a1a] hover:text-[#a91f27]"
@@ -212,7 +212,7 @@ const Header: React.FC = () => {
         </Link>
 
         <button
-          className="relative w-8 h-8 flex items-center justify-center text-[#a91f27] focus:outline-none"
+          className="relative w-8 h-8 flex items-center justify-center text-[#a91f27] focus:outline-hidden"
           onClick={toggleMenu}
           aria-label="Toggle Menu"
         >
@@ -283,7 +283,7 @@ const Header: React.FC = () => {
                             setIsOpen(false);
                             setMobileTanksOpen(false);
                           }}
-                          className={`hd-display text-sm font-medium uppercase tracking-[0.1em] pl-3 py-2 border-l-2 transition-all duration-200 ${
+                          className={`hd-display text-sm font-medium uppercase tracking-widest pl-3 py-2 border-l-2 transition-all duration-200 ${
                             isItemActive
                               ? "text-[#a91f27] border-[#a91f27]"
                               : "text-[#555] border-transparent hover:text-[#a91f27] hover:border-[#a91f27]/50"

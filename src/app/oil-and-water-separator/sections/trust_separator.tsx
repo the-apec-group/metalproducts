@@ -42,8 +42,8 @@ const Trust_Separator: React.FC = () => {
 
       <div className="absolute inset-0 sept-paper-grid pointer-events-none" />
       <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-[#c62931] opacity-[0.05] blur-[80px] pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <motion.div
@@ -83,7 +83,7 @@ const Trust_Separator: React.FC = () => {
                   key={i}
                   className="flex items-start gap-3 border-l-2 border-[#c62931]/30 pl-4 py-2 hover:border-[#c62931] transition-colors"
                 >
-                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                   <span className="sept-mono text-[#333] text-sm leading-relaxed">
                     {point}
                   </span>

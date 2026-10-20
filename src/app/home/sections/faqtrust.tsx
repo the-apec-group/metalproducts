@@ -94,8 +94,8 @@ const FAQTrust: React.FC = () => {
       <div className="absolute top-0 left-0 w-96 h-96 bg-[#c62931] opacity-[0.04] blur-[100px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         {/* ── Section header ── */}
@@ -151,14 +151,14 @@ const FAQTrust: React.FC = () => {
                   >
                     <div className="faq-question">
                       <div className="flex items-start gap-4">
-                        <span className="faq-mono text-[#c62931] text-[10px] tracking-widest pt-1 flex-shrink-0">
+                        <span className="faq-mono text-[#c62931] text-[10px] tracking-widest pt-1 shrink-0">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="faq-display font-semibold text-[#1a1a1a] uppercase text-base leading-snug">
                           {item.q}
                         </span>
                       </div>
-                      <span className="faq-mono text-[#c62931] text-lg flex-shrink-0 leading-none mt-0.5">
+                      <span className="faq-mono text-[#c62931] text-lg shrink-0 leading-none mt-0.5">
                         {isOpen ? "−" : "+"}
                       </span>
                     </div>
