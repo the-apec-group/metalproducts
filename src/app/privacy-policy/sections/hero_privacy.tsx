@@ -48,13 +48,13 @@ const PrivacyHero: React.FC = () => {
 
       {/* Cinematic Overlay */}
       <div className="absolute inset-0 z-10 pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/40 to-transparent" />
         <div className="absolute left-[20%] top-[40%] w-[600px] h-[600px] bg-[#c62931]/20 blur-[120px] opacity-60" />
       </div>
 
       {/* Content */}
       <div className="relative z-20 flex-1 max-w-[1440px] mx-auto w-full px-6 md:px-16 flex flex-col justify-center">
-        <div className="max-w-[100%]">
+        <div className="max-w-full">
           <div className="priv-fade-up-1 flex items-center gap-3 mb-7 priv-hero-text-shadow">
             <div className="w-6 h-px bg-[#c62931]" />
             <span className="priv-h-mono text-[#c62931] text-lg font-semibold tracking-[0.45em] uppercase">
@@ -70,7 +70,7 @@ const PrivacyHero: React.FC = () => {
             </h1>
           </div>
 
-          <div className="mt-7 mb-7 h-[2px] w-52 bg-gradient-to-r from-[#c62931] to-transparent priv-line-grow" />
+          <div className="mt-7 mb-7 h-[2px] w-52 bg-linear-to-r from-[#c62931] to-transparent priv-line-grow" />
 
           <div className="priv-fade-up-3 priv-hero-text-shadow">
             <p className="priv-h-serif italic text-white/70 text-2xl mb-4 tracking-wide">

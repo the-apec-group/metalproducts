@@ -1,22 +1,45 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@theme {
+  --font-sans: var(--font-raleway), sans-serif;
+  --font-display: var(--font-oswald), sans-serif;
+  --font-mono-alt: var(--font-space-mono), monospace;
+  --font-serif-alt: var(--font-libre), serif;
 
-html {
-  font-family: var(--font-raleway), sans-serif;
-  scroll-behavior: smooth;
+  --text-10xl: 10rem;
+  --text-12xl: 14rem;
 }
 
-@layer components {
-  /* Header Styles */
-  .hd-display { font-family: var(--font-oswald), sans-serif; }
-  .hd-mono { font-family: var(--font-space-mono), monospace; }
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
 
-  .hd-nav-link {
-    position: relative;
-    letter-spacing: 0.12em;
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
-  .hd-nav-link::after {
+}
+
+@utility hd-display {
+  /* Header Styles */
+  font-family: var(--font-oswald), sans-serif;
+}
+
+@utility hd-mono {
+  font-family: var(--font-space-mono), monospace;
+}
+
+@utility hd-nav-link {
+  position: relative;
+  letter-spacing: 0.12em;
+  &::after {
     content: '';
     position: absolute;
     bottom: -4px;
@@ -26,39 +49,68 @@ html {
     background: #a91f27;
     transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .hd-nav-link:hover::after,
-  .hd-nav-link.active::after {
+  &:hover::after {
     width: 100%;
   }
-
-  .hd-dropdown-item {
-    position: relative;
-    padding-left: 1rem;
-    border-left: 2px solid transparent;
-    transition: all 0.2s ease;
+  &.active::after {
+    width: 100%;
   }
-  .hd-dropdown-item:hover,
-  .hd-dropdown-item.active {
+}
+
+@utility active {
+  & .hd-nav-link::after {
+    width: 100%;
+  }
+  & .hd-dropdown-item {
     border-left-color: #a91f27;
     background: rgba(198, 41, 49, 0.05);
   }
+}
 
+@utility hd-dropdown-item {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+  &:hover {
+    border-left-color: #a91f27;
+    background: rgba(198, 41, 49, 0.05);
+  }
+  &.active {
+    border-left-color: #a91f27;
+    background: rgba(198, 41, 49, 0.05);
+  }
+}
+
+@utility ft-display {
   /* Footer Styles */
-  .ft-display { font-family: var(--font-oswald), sans-serif; }
-  .ft-mono    { font-family: var(--font-space-mono), monospace; }
+  font-family: var(--font-oswald), sans-serif;
+}
 
-  .ft-paper-grid {
-    background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 52px 52px;
-  }
+@utility ft-mono {
+  font-family: var(--font-space-mono), monospace;
+}
 
-  .ft-link {
-    transition: color 0.25s, transform 0.25s;
-  }
-  .ft-link:hover {
+@utility ft-paper-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+@utility ft-link {
+  transition:
+    color 0.25s,
+    transform 0.25s;
+  &:hover {
     color: #c62931;
     transform: translateX(3px);
+  }
+}
+
+@layer utilities {
+  html {
+    font-family: var(--font-raleway), sans-serif;
+    scroll-behavior: smooth;
   }
 }

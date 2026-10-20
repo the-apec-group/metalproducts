@@ -61,10 +61,10 @@ const AboutSection: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="w-full xl:w-[48%] flex-shrink-0"
+          className="w-full xl:w-[48%] shrink-0"
         >
           <div className="about-image-wrap rounded-none overflow-visible">
-            <div className="relative z-10 rounded-sm overflow-hidden">
+            <div className="relative z-10 rounded-xs overflow-hidden">
               <Image
                 src="/images/backgrounds/home/About_Tank.webp"
                 alt="Industrial Metal Tanks"
@@ -73,7 +73,7 @@ const AboutSection: React.FC = () => {
                 className="object-cover w-full"
               />
               {/* Dark vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
               {/* Corner label */}
               <div className="absolute bottom-5 left-5 bg-[#c62931] px-3 py-1">
                 <span className="about-mono text-white text-xs tracking-[0.4em] uppercase">

@@ -95,8 +95,8 @@ const WhyChooseSection: React.FC = () => {
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#c62931] opacity-[0.04] blur-[100px] pointer-events-none" />
 
       {/* Vertical edge lines — architectural detail */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-black/[0.05] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-black/5 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16 space-y-32">
         {/* ── WHY CHOOSE US ── */}
@@ -236,11 +236,11 @@ const WhyChooseSection: React.FC = () => {
 
 const Feature = ({ num, text }: { num: string; text: string }) => (
   <div className="feature-row flex items-start gap-4 pb-5">
-    <span className="wc-mono text-[#c62931] text-xs tracking-widest pt-1 flex-shrink-0">
+    <span className="wc-mono text-[#c62931] text-xs tracking-widest pt-1 shrink-0">
       {num}
     </span>
     <div className="flex items-start gap-3">
-      <CheckCircle className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+      <CheckCircle className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
       <p className="wc-mono text-[#555] text-sm leading-7">{text}</p>
     </div>
   </div>

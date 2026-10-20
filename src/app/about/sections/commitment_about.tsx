@@ -37,8 +37,8 @@ const Commitment_About: React.FC = () => {
       <div className="absolute bottom-0 right-0 w-[480px] h-[480px] bg-[#c62931] opacity-[0.12] blur-[100px] pointer-events-none" />
 
       {/* Vertical edge lines */}
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         {/* Header */}
@@ -47,7 +47,7 @@ const Commitment_About: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="mb-16 border-b border-white/[0.08] pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
+          className="mb-16 border-b border-white/8 pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8"
         >
           <div>
             <div className="flex items-center gap-3 mb-5">
@@ -95,7 +95,7 @@ const Commitment_About: React.FC = () => {
                   key={i}
                   className="commit-item flex items-start gap-3 py-3"
                 >
-                  <CheckCircle className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                   <span className="commit-mono text-white/80 text-sm leading-relaxed">
                     {item}
                   </span>
@@ -131,7 +131,7 @@ const Commitment_About: React.FC = () => {
                 { val: "1941", label: "Established" },
                 { val: "∞", label: "Industries Served" },
               ].map(({ val, label }, i) => (
-                <div key={i} className="border-t border-white/[0.08] pt-4">
+                <div key={i} className="border-t border-white/8 pt-4">
                   <div className="commit-display text-white text-3xl font-semibold leading-none">
                     {val}
                   </div>

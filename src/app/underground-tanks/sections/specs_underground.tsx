@@ -85,7 +85,7 @@ const Specs_Underground: React.FC = () => {
     : ustSpecs.filter(s => s.ulStandard.includes(selectedStandard));
 
   return (
-    <section className="relative bg-[#111] py-28 overflow-hidden text-white border-t border-white/[0.08]" id="technical-specifications">
+    <section className="relative bg-[#111] py-28 overflow-hidden text-white border-t border-white/8" id="technical-specifications">
       <style>{`
         .ust-spec-display { font-family: var(--font-oswald), sans-serif; }
         .ust-spec-mono    { font-family: var(--font-space-mono), monospace; }
@@ -160,12 +160,12 @@ const Specs_Underground: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="border border-white/10 bg-[#161616]/90 backdrop-blur-sm overflow-hidden"
+          className="border border-white/10 bg-[#161616]/90 backdrop-blur-xs overflow-hidden"
         >
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[980px]">
               <thead>
-                <tr className="border-b border-white/15 bg-white/[0.03]">
+                <tr className="border-b border-white/15 bg-white/3">
                   <th className="py-4 px-5 ust-spec-mono text-xs uppercase tracking-wider text-[#c62931] font-semibold">
                     UST Model & Technology
                   </th>
@@ -186,11 +186,11 @@ const Specs_Underground: React.FC = () => {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-white/6">
                 {filteredSpecs.map((spec, idx) => (
                   <tr 
                     key={idx}
-                    className="hover:bg-white/[0.02] transition-colors duration-150 group"
+                    className="hover:bg-white/2 transition-colors duration-150 group"
                   >
                     {/* Model */}
                     <td className="py-4 px-5 align-top">
@@ -252,7 +252,7 @@ const Specs_Underground: React.FC = () => {
                     {/* Corrosion Defense */}
                     <td className="py-4 px-5 align-top">
                       <div className="flex items-start gap-1.5 ust-spec-mono text-xs text-white/90">
-                        <Droplets className="w-3.5 h-3.5 text-[#c62931] mt-0.5 flex-shrink-0" />
+                        <Droplets className="w-3.5 h-3.5 text-[#c62931] mt-0.5 shrink-0" />
                         <div>
                           <span>{spec.corrosionDefense}</span>
                           <span className="block text-[11px] text-[#c62931] font-semibold mt-1">
@@ -273,16 +273,16 @@ const Specs_Underground: React.FC = () => {
           </div>
 
           {/* Table Footer Callout */}
-          <div className="border-t border-white/10 p-5 bg-white/[0.02] flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="border-t border-white/10 p-5 bg-white/2 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#c62931] flex-shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#c62931] shrink-0" />
               <p className="ust-spec-mono text-xs text-white/70 leading-relaxed">
                 Compatible with Morrison Bros. Co. manhole covers, OPW containment sumps, and interstitial electronic sensors.
               </p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 ust-spec-mono text-xs text-white bg-[#c62931] hover:bg-[#a91f27] px-4 py-2 uppercase tracking-wider font-semibold transition-colors flex-shrink-0"
+              className="inline-flex items-center gap-2 ust-spec-mono text-xs text-white bg-[#c62931] hover:bg-[#a91f27] px-4 py-2 uppercase tracking-wider font-semibold transition-colors shrink-0"
             >
               Request UST Pricing
               <ChevronRight className="w-3.5 h-3.5" />

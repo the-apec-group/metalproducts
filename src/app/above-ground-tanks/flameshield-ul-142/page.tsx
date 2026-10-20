@@ -116,8 +116,8 @@ const FlameshieldPage: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-28 overflow-hidden border-b border-white/[0.08]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#c62931]/15 via-transparent to-transparent pointer-events-none" />
+      <section className="relative py-20 lg:py-28 overflow-hidden border-b border-white/8">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-[#c62931]/15 via-transparent to-transparent pointer-events-none" />
 
         <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
           {/* Breadcrumbs */}
@@ -166,7 +166,7 @@ const FlameshieldPage: React.FC = () => {
       </section>
 
       {/* Core Defense Pillars */}
-      <section className="py-20 bg-[#161616] border-b border-white/[0.08]">
+      <section className="py-20 bg-[#161616] border-b border-white/8">
         <div className="max-w-[1440px] mx-auto px-6 md:px-16">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="font-mono text-[#c62931] text-xs uppercase tracking-[0.3em] block mb-2">
@@ -228,7 +228,7 @@ const FlameshieldPage: React.FC = () => {
               Flameshield® UL 142 Parameters
             </h3>
 
-            <div className="border border-white/10 divide-y divide-white/[0.08] bg-[#161616]">
+            <div className="border border-white/10 divide-y divide-white/8 bg-[#161616]">
               {specs.map((s, i) => (
                 <div key={i} className="flex justify-between items-center p-4 text-xs font-mono">
                   <span className="text-white/60">{s.label}</span>
@@ -267,19 +267,19 @@ const FlameshieldPage: React.FC = () => {
               </h3>
               <ul className="space-y-3 font-mono text-xs text-white/70">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Diesel backup emergency generator sub-base tanks (NFPA 37 compliant)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Commercial truck fleet fueling depots and highway freight corridors</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Fuel oil distribution and bulk lube oil storage facilities</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
                   <span>Agricultural diesel and fertilizer bulk holding stations</span>
                 </li>
               </ul>

@@ -29,8 +29,8 @@ const Trust_OTR: React.FC = () => {
 
       <div className="absolute inset-0 otrt-paper-grid pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#c62931] opacity-[0.08] blur-[100px] pointer-events-none" />
-      <div className="absolute top-0 left-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
-      <div className="absolute top-0 right-16 bottom-0 w-px bg-gradient-to-b from-transparent via-white/[0.06] to-transparent pointer-events-none" />
+      <div className="absolute top-0 left-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
+      <div className="absolute top-0 right-16 bottom-0 w-px bg-linear-to-b from-transparent via-white/6 to-transparent pointer-events-none" />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-16">
         <motion.div
@@ -38,7 +38,7 @@ const Trust_OTR: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           viewport={{ once: true }}
-          className="mb-16 border-b border-white/[0.08] pb-10"
+          className="mb-16 border-b border-white/8 pb-10"
         >
           <div className="flex items-center gap-3 mb-5">
             <div className="w-5 h-px bg-[#c62931]" />
@@ -70,7 +70,7 @@ const Trust_OTR: React.FC = () => {
                   key={i}
                   className="flex items-start gap-3 border-l-2 border-white/10 pl-4 py-2 hover:border-[#c62931]/50 transition-colors"
                 >
-                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 flex-shrink-0" />
+                  <Check className="text-[#c62931] w-4 h-4 mt-0.5 shrink-0" />
                   <span className="otrt-mono text-white/70 text-sm leading-relaxed">
                     {point}
                   </span>
@@ -84,7 +84,7 @@ const Trust_OTR: React.FC = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true }}
-            className="border-t border-white/[0.08] pt-6"
+            className="border-t border-white/8 pt-6"
           >
             <span className="otrt-mono text-[#c62931] text-xs tracking-widest">
               CASE STUDY
