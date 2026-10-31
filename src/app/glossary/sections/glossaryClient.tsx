@@ -95,7 +95,7 @@ const terms: GlossaryTerm[] = [
       "Reduces required property setback boundaries and eliminates concrete vault dikes",
     ],
     productLink: {
-      href: "/above-ground-tanks",
+      href: "/above-ground-tanks/fireguard-ul-2085",
       label: "Explore UL 2085 Tanks",
     },
   },
@@ -114,7 +114,7 @@ const terms: GlossaryTerm[] = [
       "Carries 30-year limited warranty backed by Steel Tank Institute compliance",
     ],
     productLink: {
-      href: "/above-ground-tanks",
+      href: "/above-ground-tanks/fireguard-ul-2085",
       label: "Learn About Fireguard®",
     },
   },
@@ -133,7 +133,7 @@ const terms: GlossaryTerm[] = [
       "Built-in visual or electronic interstitial vacuum monitoring port",
     ],
     productLink: {
-      href: "/above-ground-tanks",
+      href: "/above-ground-tanks/flameshield-ul-142",
       label: "Learn About Flameshield®",
     },
   },
@@ -171,7 +171,7 @@ const terms: GlossaryTerm[] = [
       "30-year warranty against structural internal and external corrosion failure",
     ],
     productLink: {
-      href: "/underground-tanks",
+      href: "/underground-tanks/sti-p3",
       label: "Explore STI-P3® Tanks",
     },
   },
@@ -190,7 +190,7 @@ const terms: GlossaryTerm[] = [
       "Compatible with ethanol (E10, E85) and biodiesel blends without degradation",
     ],
     productLink: {
-      href: "/underground-tanks",
+      href: "/underground-tanks/act-100",
       label: "Explore ACT-100® Tanks",
     },
   },
@@ -395,7 +395,7 @@ export default function GlossaryClient() {
             <span className="text-[#c62931]">Regulatory Definitions</span>
           </h1>
 
-          <p className="glo-serif italic text-[#777] text-lg md:text-xl border-l-2 border-[#c62931]/40 pl-5 mb-10 max-w-3xl leading-relaxed">
+          <p className="glo-serif italic text-[#555] text-lg md:text-xl border-l-2 border-[#c62931]/40 pl-5 mb-10 max-w-3xl leading-relaxed">
             &quot;Authoritative specifications, testing standards, and compliance
             terminology for commercial fuel storage, underground containment, and
             industrial oil-water separation.&quot;
@@ -404,18 +404,20 @@ export default function GlossaryClient() {
           {/* Search & Filter Bar */}
           <div className="bg-white/80 backdrop-blur-md p-6 border border-black/10 shadow-[0_4px_24px_rgba(0,0,0,0.06)] rounded-xs max-w-4xl">
             <div className="relative mb-5">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#888]" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#595959]" />
               <input
                 type="text"
+                aria-label="Search technical glossary terms and standards"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search terms, standards (e.g. UL 142, SPCC, Fireguard, UST)..."
-                className="w-full pl-12 pr-4 py-3.5 bg-[#f7f4f0] border border-black/15 text-sm glo-mono focus:outline-hidden focus:border-[#c62931] transition-colors rounded-xs text-[#1a1a1a]"
+                className="w-full pl-12 pr-4 py-3.5 bg-[#f7f4f0] border border-black/15 text-sm glo-mono focus:outline-hidden focus:border-[#c62931] transition-colors rounded-xs text-[#1a1a1a] placeholder-[#595959]"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs glo-mono text-[#999] hover:text-[#c62931]"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-xs glo-mono text-[#595959] hover:text-[#c62931]"
                 >
                   CLEAR
                 </button>
@@ -429,8 +431,10 @@ export default function GlossaryClient() {
                 return (
                   <button
                     key={cat.id}
+                    type="button"
+                    aria-pressed={isActive}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-4 py-2 text-xs uppercase tracking-widest glo-mono transition-all rounded-xs border ${
+                    className={`px-4 py-2 text-xs uppercase tracking-widest glo-mono transition-all rounded-xs border cursor-pointer ${
                       isActive
                         ? "bg-[#c62931] text-white border-[#c62931] shadow-xs"
                         : "bg-white text-[#555] border-black/10 hover:border-[#c62931]/40 hover:text-[#1a1a1a]"
@@ -527,7 +531,7 @@ export default function GlossaryClient() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-16">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
             <div>
-              <span className="glo-mono text-xs text-[#888] tracking-widest uppercase">
+              <span className="glo-mono text-xs text-[#595959] tracking-widest uppercase">
                 Showing {filteredTerms.length} of {terms.length} Technical Entries
               </span>
               <h2 className="glo-display font-bold text-3xl md:text-4xl uppercase text-[#1a1a1a] mt-1">
@@ -538,10 +542,11 @@ export default function GlossaryClient() {
 
           {filteredTerms.length === 0 ? (
             <div className="py-16 text-center bg-white border border-black/10 p-8 rounded-xs">
-              <p className="glo-mono text-sm text-[#777] mb-4">
+              <p className="glo-mono text-sm text-[#555] mb-4">
                 No technical terms matched your search for &quot;{searchQuery}&quot;.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedCategory("all");
@@ -565,7 +570,7 @@ export default function GlossaryClient() {
                       <span className="px-2.5 py-1 bg-[#c62931]/10 text-[#c62931] font-bold glo-mono text-xs uppercase tracking-wider rounded-xs">
                         {term.code}
                       </span>
-                      <span className="text-[11px] glo-mono text-[#888] uppercase tracking-wide">
+                      <span className="text-[11px] glo-mono text-[#595959] uppercase tracking-wide">
                         {term.standard}
                       </span>
                     </div>
@@ -587,7 +592,7 @@ export default function GlossaryClient() {
                       {term.keySpecs.map((spec, sIdx) => (
                         <div key={sIdx} className="flex items-start gap-2.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#c62931] mt-0.5 shrink-0" />
-                          <span className="text-xs text-[#666] glo-mono leading-5">
+                          <span className="text-xs text-[#4a4a4a] glo-mono leading-5">
                             {spec}
                           </span>
                         </div>
@@ -598,7 +603,7 @@ export default function GlossaryClient() {
                   {/* Footer Product Link */}
                   {term.productLink && (
                     <div className="pt-4 border-t border-black/10 flex items-center justify-between">
-                      <span className="glo-mono text-[11px] text-[#999] uppercase tracking-widest">
+                      <span className="glo-mono text-[11px] text-[#595959] uppercase tracking-widest">
                         {term.categoryLabel}
                       </span>
                       <Link
@@ -639,7 +644,7 @@ export default function GlossaryClient() {
             <h2 className="glo-display font-bold text-3xl md:text-5xl uppercase mt-2 mb-3">
               Need Help With Regulatory Sizing or Compliance?
             </h2>
-            <p className="glo-mono text-white/60 text-sm max-w-2xl leading-relaxed">
+            <p className="glo-mono text-white/75 text-sm max-w-2xl leading-relaxed">
               Our Suwanee, Georgia engineering team provides custom CAD drawings, compliance reviews, and PE-certified proposals tailored to your site.
             </p>
           </div>

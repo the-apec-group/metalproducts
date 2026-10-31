@@ -1,28 +1,64 @@
-import React from "react";
-import Hero from "./sections/hero";
-import ResourcesMain from "./sections/resources";
-import { Metadata } from "next";
-import ResourcesIntro from "./sections/resourcesIntro";
+import type { Metadata } from "next";
+import Hero from "@/app/resources/sections/hero";
+import ResourcesIntro from "@/app/resources/sections/resourcesIntro";
+import ResourcesMain from "@/app/resources/sections/resources";
+import Cta from "@/app/home/sections/cta";
+import ResourcesPageSchema from "@/components/schema/ResourcesSchema";
+import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Technical Resources & Tank Specifications | Metal Products Company",
+  title:
+    "Tank Specifications, Installation Manuals & Warranties | Metal Products Company",
   description:
-    "Access official engineering drawings, UL installation manuals, and specification sheets for aboveground, underground, and oil-water separator tanks.",
-  robots: "index,follow",
+    "Download official UL 142, Fireguard UL 2085, Flameshield, STI-P3, ELUTRON, and AquaClean oil-water separator specification sheets, installation manuals, and warranty documents.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/resources",
   },
+  openGraph: {
+    title:
+      "Tank Specifications, Installation Manuals & Warranties | Metal Products Company",
+    description:
+      "Access engineering data sheets, UL/STI installation guides, Florida DEP EQ registrations, and warranty documents from Metal Products Company.",
+    url: "https://www.metalproductsusa.com/resources",
+    siteName: "Metal Products Company",
+    images: [
+      {
+        url: "https://www.metalproductsusa.com/images/backgrounds/resources/Hero_Resources.webp",
+        width: 1200,
+        height: 630,
+        alt: "Metal Products Company Technical Resources and Manuals",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tank Specifications & Manuals | Metal Products Company",
+    description:
+      "Download UL 142, UL 2085, UL 58, and AquaClean oil-water separator technical resources.",
+    images: [
+      "https://www.metalproductsusa.com/images/backgrounds/resources/Hero_Resources.webp",
+    ],
+  },
 };
 
-const Resources: React.FC = () => {
+export default function ResourcesPage() {
   return (
-    <div className="flex flex-col">
-      {/* Sections */}
-      <Hero />
-      <ResourcesIntro />
-      <ResourcesMain />
-    </div>
+    <>
+      <ResourcesPageSchema />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+        ]}
+      />
+      <main id="main-content" className="flex flex-col">
+        <Hero />
+        <ResourcesIntro />
+        <ResourcesMain />
+        <Cta />
+      </main>
+    </>
   );
-};
-
-export default Resources;
+}

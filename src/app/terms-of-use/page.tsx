@@ -1,27 +1,58 @@
-import React from "react";
-import { Metadata } from "next";
-import TermsHero from "./sections/hero_terms";
-import TermsContent from "./sections/main_terms";
+import type { Metadata } from "next";
+import Hero_Terms from "./sections/hero_terms";
+import Main_Terms from "./sections/main_terms";
 import TermsOfUseSchema from "@/components/schema/TermsSchema";
+import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | Metal Products USA",
+  title: "Terms of Use | Metal Products Company — Building Trust Since 1941",
   description:
-    "Review the Terms of Use governing your access to and use of the Metal Products USA website.",
-  robots: "index,follow",
+    "Review the Terms of Use for Metal Products Company to understand the conditions, responsibilities, and legal guidelines for using our website and services.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/terms-of-use",
   },
+  openGraph: {
+    title: "Terms of Use | Metal Products Company",
+    description:
+      "Conditions, responsibilities, and legal guidelines governing access to and use of the Metal Products Company website.",
+    url: "https://www.metalproductsusa.com/terms-of-use",
+    siteName: "Metal Products Company",
+    images: [
+      {
+        url: "https://www.metalproductsusa.com/images/backgrounds/home/Hero_Home_New.webp",
+        width: 1200,
+        height: 630,
+        alt: "Metal Products Company Terms of Use",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Use | Metal Products Company",
+    description:
+      "Conditions and legal guidelines for using the Metal Products Company website.",
+    images: [
+      "https://www.metalproductsusa.com/images/backgrounds/home/Hero_Home_New.webp",
+    ],
+  },
 };
 
-const TermsOfUsePage: React.FC = () => {
+export default function TermsOfUsePage() {
   return (
-    <div className="flex flex-col">
+    <>
       <TermsOfUseSchema />
-      <TermsHero />
-      <TermsContent />
-    </div>
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Terms of Use", path: "/terms-of-use" },
+        ]}
+      />
+      <main id="main-content" className="flex flex-col">
+        <Hero_Terms />
+        <Main_Terms />
+      </main>
+    </>
   );
-};
-
-export default TermsOfUsePage;
+}

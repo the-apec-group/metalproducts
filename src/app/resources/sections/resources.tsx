@@ -213,7 +213,6 @@ const ResourcesMain: React.FC = () => {
       },
     );
 
-    // ✅ Copy ref values into a stable variable
     const currentSections = [...sectionsRef.current];
 
     currentSections.forEach((section) => {
@@ -227,11 +226,10 @@ const ResourcesMain: React.FC = () => {
     };
   }, []);
 
-  // --- Smooth scroll
   const scrollToSection = (id: string) => {
     const section = document.getElementById(id);
     if (section) {
-      const headerOffset = 100; // adjust this until it perfectly stops below your header
+      const headerOffset = 100;
       const top =
         section.getBoundingClientRect().top + window.scrollY - headerOffset;
       window.scrollTo({ top, behavior: "smooth" });
@@ -273,6 +271,7 @@ const ResourcesMain: React.FC = () => {
             {resources.map((item) => (
               <li key={item.id}>
                 <button
+                  type="button"
                   onClick={() => scrollToSection(item.id)}
                   aria-current={activeSection === item.id ? "true" : "false"}
                   className={`resm-mono w-full text-left px-4 py-3 text-sm transition-colors duration-300 border-l-2 ${
@@ -313,6 +312,7 @@ const ResourcesMain: React.FC = () => {
                   src={item.image}
                   alt={item.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 75vw"
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
@@ -333,8 +333,11 @@ const ResourcesMain: React.FC = () => {
                 </p>
 
                 <button
+                  type="button"
+                  aria-expanded={openIndex === index}
+                  aria-controls={`resources-docs-${item.id}`}
                   onClick={() => toggleSection(index)}
-                  className="resm-mono flex items-center gap-2 text-[#c62931] text-sm tracking-wide hover:text-[#1a1a1a] transition-colors mb-4"
+                  className="resm-mono flex items-center gap-2 text-[#c62931] text-sm tracking-wide hover:text-[#1a1a1a] transition-colors mb-4 cursor-pointer"
                 >
                   {openIndex === index ? (
                     <>
@@ -350,6 +353,7 @@ const ResourcesMain: React.FC = () => {
                 <AnimatePresence initial={false}>
                   {openIndex === index && (
                     <motion.div
+                      id={`resources-docs-${item.id}`}
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
@@ -382,7 +386,7 @@ const ResourcesMain: React.FC = () => {
                                   </p>
                                 </div>
                               </div>
-                              <ExternalLink className="w-4 h-4 text-[#999] group-hover/link:text-[#c62931] transition-colors" />
+                              <ExternalLink className="w-4 h-4 text-[#595959] group-hover/link:text-[#c62931] transition-colors" />
                             </div>
                           </a>
                         );

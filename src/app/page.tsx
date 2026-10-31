@@ -1,58 +1,67 @@
-import React from "react";
+import type { Metadata } from "next";
 import Hero from "@/app/home/sections/hero";
+import About from "@/app/home/sections/about";
 import History from "@/app/home/sections/history";
 import Resources from "@/app/home/sections/resources";
-import type { Metadata } from "next";
-import AboutSection from "./home/sections/about";
-import WhyChooseSection from "./home/sections/whyChoose";
-import FAQTrust from "./home/sections/faqtrust";
-import FAQSection from "./home/sections/faqsection";
-import ContactCTA from "./home/sections/cta";
+import WhyChoose from "@/app/home/sections/whyChoose";
+import Faqtrust from "@/app/home/sections/faqtrust";
+import Faqs from "@/app/home/sections/faqsection";
+import Cta from "@/app/home/sections/cta";
 import HomeSchema from "@/components/schema/HomeSchema";
+import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "UL-Listed Storage Tank Manufacturers | Aboveground & Underground Tanks | Metal Products USA",
+    "Metal Products Company | Custom Steel Tank Manufacturer — Trust Since 1941",
   description:
-    "UL-listed storage tank manufacturers specializing in custom aboveground tanks, underground tanks, and oil-water separators. USA-engineered and trusted since 1941.",
+    "Metal Products Company builds durable, USA-made UL 142 and UL 2085 aboveground, UL 58 underground, oil-water separator, and oilfield tanks—trusted for custom tank manufacturing since 1941.",
+  alternates: {
+    canonical: "https://www.metalproductsusa.com",
+  },
   openGraph: {
     title:
-      "UL-Listed Storage Tank Manufacturers | Aboveground & Underground Tanks | Metal Products USA",
+      "Metal Products Company | Custom Steel Tank Manufacturer — Trust Since 1941",
     description:
-      "UL-listed storage tank manufacturers specializing in custom aboveground tanks, underground tanks, and oil-water separators. USA-engineered and trusted since 1941.",
+      "Metal Products Company builds durable, USA-made UL 142 and UL 2085 aboveground, UL 58 underground, oil-water separator, and oilfield tanks—trusted since 1941.",
     url: "https://www.metalproductsusa.com",
-    siteName: "Metal Products USA",
+    siteName: "Metal Products Company",
+    images: [
+      {
+        url: "https://www.metalproductsusa.com/images/backgrounds/home/Hero_Home_New.webp",
+        width: 1200,
+        height: 630,
+        alt: "Metal Products Company Industrial Tank Manufacturing Facility",
+      },
+    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "UL-Listed Storage Tank Manufacturers | Aboveground & Underground Tanks | Metal Products USA",
+    title: "Metal Products Company | Custom Steel Tank Manufacturer",
     description:
-      "UL-listed storage tank manufacturers specializing in custom aboveground tanks, underground tanks, and oil-water separators. USA-engineered and trusted since 1941.",
-  },
-  robots: "index, follow",
-  alternates: {
-    canonical: "/",
+      "USA-made aboveground, underground, oil-water separator, and oilfield tanks trusted since 1941.",
+    images: [
+      "https://www.metalproductsusa.com/images/backgrounds/home/Hero_Home_New.webp",
+    ],
   },
 };
 
-const Home: React.FC = () => {
+export default function HomePage() {
   return (
-    <div className="flex flex-col">
-      {/* Sections */}
+    <>
       <HomeSchema />
-      <Hero />
-      <AboutSection />
-      <History />
-      <WhyChooseSection />
-      <Resources />
-      <FAQTrust />
-      <ContactCTA />
-      <FAQSection />
-    </div>
+      <BreadcrumbSchema items={[{ name: "Home", path: "/" }]} />
+      <main id="main-content" className="flex flex-col">
+        <Hero />
+        <About />
+        <History />
+        <Resources />
+        <WhyChoose />
+        <Faqtrust />
+        <Faqs />
+        <Cta />
+      </main>
+    </>
   );
-};
-
-export default Home;
+}
