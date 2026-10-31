@@ -1,4 +1,3 @@
-"use client";
 import SchemaMarkup from "./SchemaMarkup";
 
 export default function OilWaterSeparatorSchema() {
@@ -167,7 +166,7 @@ export default function OilWaterSeparatorSchema() {
           },
           {
             "@type": "Question",
-            name: "What materials are used?",
+            name: "What materials are used in construction?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "Our oil-water separators are fabricated from heavy-gauge structural carbon steel or stainless steel, protected internally and externally with high-build chemical-resistant epoxy linings that resist petroleum acids, abrasive sand grit, and harsh wastewater chemicals.",

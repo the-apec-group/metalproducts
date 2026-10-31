@@ -1,4 +1,3 @@
-"use client";
 import SchemaMarkup from "./SchemaMarkup";
 
 export default function TermsOfUseSchema() {
@@ -17,10 +16,16 @@ export default function TermsOfUseSchema() {
         "@type": "Organization",
         "@id": "https://www.metalproductsusa.com#organization",
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks", "Metal Products Co."],
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
           url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
+        },
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
         },
         address: {
           "@type": "PostalAddress",

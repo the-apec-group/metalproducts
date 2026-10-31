@@ -1,4 +1,3 @@
-"use client";
 import SchemaMarkup from "./SchemaMarkup";
 
 export default function UndergroundTankSchema() {
@@ -156,7 +155,7 @@ export default function UndergroundTankSchema() {
           },
           {
             "@type": "Question",
-            name: "Are your tanks EPA-compliant?",
+            name: "Are your tanks compliant with EPA regulations?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "Yes. Our underground tanks are fabricated to UL 58 and Steel Tank Institute (STI) standards, incorporating 360-degree secondary containment, continuous vacuum interstitial monitoring, and EPA 40 CFR Part 280 compliant leak-prevention barriers for complete regulatory compliance.",
@@ -172,7 +171,7 @@ export default function UndergroundTankSchema() {
           },
           {
             "@type": "Question",
-            name: "What materials are used?",
+            name: "What materials are they made from?",
             acceptedAnswer: {
               "@type": "Answer",
               text: "We manufacture underground tanks using high-strength carbon steel paired with advanced corrosion mitigation options, including dielectric polyurethane coatings with sacrificial zinc anodes (STI-P3®) or high-density FRP fiberglass composite cladding (ACT-100® and ACT-100-U®).",

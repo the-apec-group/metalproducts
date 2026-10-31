@@ -1,4 +1,3 @@
-"use client";
 import SchemaMarkup from "./SchemaMarkup";
 
 export default function OilfieldTankSchema() {
@@ -19,6 +18,7 @@ export default function OilfieldTankSchema() {
         "@type": "Organization",
         "@id": "https://www.metalproductsusa.com#organization",
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks", "Metal Products Co."],
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
@@ -27,7 +27,14 @@ export default function OilfieldTankSchema() {
         sameAs: [
           "https://www.linkedin.com/company/metalproductscompany",
           "https://www.facebook.com/metalproductsusa",
+          "https://www.pei.org",
+          "https://steeltank.com",
         ],
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
         foundingDate: "1941",
         slogan: "Let's Talk — We've Been Building Trust Since 1941",
       },
@@ -36,11 +43,17 @@ export default function OilfieldTankSchema() {
         "@id": "https://www.metalproductsusa.com#localbusiness",
         additionalType: ["https://schema.org/Manufacturer"],
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks"],
         url: "https://www.metalproductsusa.com/oilfield-tanks-resources",
         telephone: "+1-770-945-8383",
         email: "sales@metalproductsusa.com",
         description:
           "Metal Products Company designs and manufactures rugged, pressure-safe oilfield tanks built to handle extreme conditions, transport, and regulatory compliance across the United States.",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
         logo: {
           "@type": "ImageObject",
           url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",

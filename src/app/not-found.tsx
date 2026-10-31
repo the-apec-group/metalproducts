@@ -1,74 +1,103 @@
 import Link from "next/link";
-import { ArrowRight, Home } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#efefef] min-h-[85vh] flex items-center justify-center px-6 py-24">
-      {/* Decorative background */}
+    <main
+      id="main-content"
+      className="min-h-screen w-full bg-white text-gray-900 flex flex-col justify-between relative overflow-hidden pt-20 md:pt-24"
+    >
+      {/* Subtle Grid Background */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 20%, rgba(220,38,38,0.12), transparent 55%), radial-gradient(circle at 80% 80%, rgba(17,24,39,0.12), transparent 55%)",
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-size-[16px_16px] opacity-60"
       />
 
-      <div className="relative w-full max-w-5xl text-center">
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-red-600/30 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-red-600 backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
-          Error 404
-        </div>
-
-        {/* Big code */}
-        <h1 className="font-display mt-8 select-none font-bold leading-none tracking-tight text-gray-900 text-[clamp(7rem,24vw,20rem)] py-[0.08em]">
-          <span className="bg-linear-to-b from-gray-900 via-gray-800 to-gray-500 bg-clip-text text-transparent">
-            404
-          </span>
-        </h1>
-
-        {/* Red divider */}
-        <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-red-600" />
-
-        {/* Headline */}
-        <h2 className="font-display mt-8 font-semibold uppercase tracking-wide text-gray-900 text-[clamp(1.75rem,4.5vw,3.5rem)]">
-          This page can&apos;t be found
-        </h2>
-
-        {/* Description */}
-        <p className="mx-auto mt-5 max-w-2xl text-gray-600 text-[clamp(1rem,1.4vw,1.25rem)] leading-relaxed">
-          The link may be broken, or the page may have been moved. Head back to
-          the homepage or explore our line of industrial tanks.
-        </p>
-
-        {/* CTAs */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/"
-            className="group inline-flex items-center gap-2 rounded-full bg-red-600 px-7 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white shadow-lg shadow-red-600/20 transition-all duration-300 hover:bg-red-700 hover:shadow-xl hover:shadow-red-600/30 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
-          >
-            <Home className="h-4 w-4" />
-            Return Home
-          </Link>
-          <Link
-            href="/above-ground-tanks"
-            className="group inline-flex items-center gap-2 rounded-full border-2 border-gray-900 bg-transparent px-7 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-gray-900 transition-all duration-300 hover:bg-gray-900 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
-          >
-            Browse Tanks
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
-        </div>
+      {/* Top Accent Bar */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto px-6 pt-8 flex items-center justify-between">
+        <span className="text-xs tracking-widest uppercase text-gray-500">
+          Error Page
+        </span>
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-red-700 bg-red-50 border border-red-200 px-3 py-1 rounded-full">
+          <span className="h-2 w-2 rounded-full bg-red-600 animate-pulse" />
+          Status 404
+        </span>
       </div>
-    </section>
+
+      {/* Main Content */}
+      <section className="relative z-10 flex-1 flex items-center">
+        <div className="max-w-6xl w-full mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left: Giant 404 */}
+          <div className="lg:col-span-7 flex flex-col items-start">
+            <div className="relative">
+              <h1 className="font-display mt-8 select-none font-bold leading-none tracking-tight text-gray-900 text-[clamp(7rem,24vw,20rem)] py-[0.08em]">
+                4<span className="text-red-600">0</span>4
+              </h1>
+              {/* Red underline bar */}
+              <div className="h-2 w-28 md:w-36 bg-red-600 rounded-full mt-2" />
+            </div>
+          </div>
+
+          {/* Right: Copy + Actions */}
+          <div className="lg:col-span-5">
+            <h2 className="text-2xl md:text-3xl font-semibold text-gray-900">
+              Page not found
+            </h2>
+            <p className="mt-3 text-gray-600 leading-relaxed">
+              We looked everywhere, even under the couch cushions. The page may
+              have moved, been renamed, or never existed.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/"
+                className="inline-flex items-center justify-center rounded-xl bg-red-600 px-5 py-3 text-white font-medium shadow-md shadow-red-600/20 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 transition"
+              >
+                Go Home
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-xl border border-gray-300 px-5 py-3 text-gray-800 font-medium hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-red-600 focus:ring-offset-2 transition"
+              >
+                Contact Support
+              </Link>
+            </div>
+
+            {/* Helpful quick links */}
+            <div className="mt-8 border-t border-gray-200 pt-6">
+              <p className="text-xs uppercase tracking-wider text-gray-500 mb-3">
+                Quick links
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/about"
+                  className="text-sm text-red-700 hover:text-red-800 underline underline-offset-4"
+                >
+                  About Us
+                </Link>
+                <span className="text-gray-300">•</span>
+                <Link
+                  href="/above-ground-tanks"
+                  className="text-sm text-red-700 hover:text-red-800 underline underline-offset-4"
+                >
+                  Above Ground Tanks
+                </Link>
+                <span className="text-gray-300">•</span>
+                <Link
+                  href="/underground-tanks"
+                  className="text-sm text-red-700 hover:text-red-800 underline underline-offset-4"
+                >
+                  Underground Tanks
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom Decoration */}
+      <footer className="relative z-10">
+        <div className="h-2 w-full bg-linear-to-r from-red-600 via-red-500 to-rose-600" />
+      </footer>
+    </main>
   );
 }

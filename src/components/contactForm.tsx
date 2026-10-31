@@ -1,25 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
-interface ContactFormData {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+const COOLDOWN_MS = 30_000;
 
-export default function ContactForm() {
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: "",
+const ContactForm: React.FC = () => {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
     email: "",
     phone: "",
+    company: "",
     message: "",
+    gotcha: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState(false);
-  const [botField, setBotField] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const lastSubmittedAt = useRef<number>(0);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -29,155 +29,250 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(false);
 
-    // Spam mitigation: If honeypot is filled, simulate success and abort
-    if (botField) {
-      setSubmitted(true);
+    if (formData.gotcha) {
+      setStatus("Spam detected. Submission blocked.");
       return;
     }
 
+    const now = Date.now();
+    if (now - lastSubmittedAt.current < COOLDOWN_MS) {
+      const waitSeconds = Math.ceil(
+        (COOLDOWN_MS - (now - lastSubmittedAt.current)) / 1000,
+      );
+      setStatus(
+        `Please wait ${waitSeconds}s before submitting another inquiry.`,
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    setStatus("Sending...");
+
     try {
-      const response = await fetch("https://formspree.io/f/xovwoppj", {
+      const response = await fetch("https://formspree.io/f/mrbyzkvg", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
+          firstName: formData.firstName.trim(),
+          lastName: formData.lastName.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          company: formData.company.trim(),
+          message: formData.message.trim(),
         }),
       });
 
       if (response.ok) {
-        setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", message: "" });
+        lastSubmittedAt.current = Date.now();
+        setStatus("Message sent successfully!");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          phone: "",
+          company: "",
+          message: "",
+          gotcha: "",
+        });
       } else {
-        setError(true);
+        setStatus("Oops! Something went wrong.");
       }
     } catch {
-      setError(true);
+      setStatus("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
+  const inputClass =
+    "cf-mono w-full bg-[#efefef] border border-black/10 px-4 py-3 text-xs text-[#1a1a1a] placeholder-[#595959] focus:outline-none focus:border-[#c62931] transition-colors duration-200";
+  const labelClass =
+    "cf-mono block text-[10px] tracking-widest uppercase text-[#595959] mb-2";
+
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7 }}
+      viewport={{ once: true }}
+      className="w-full"
+    >
       <style>{`
-        .cf-mono { font-family: var(--font-space-mono), monospace; }
         .cf-display { font-family: var(--font-oswald), sans-serif; }
-
-        .cf-input {
-          border-bottom: 1px solid rgba(0,0,0,0.15);
-          transition: border-color 0.3s;
-        }
-        .cf-input:focus {
-          border-color: #c62931;
-        }
-
-        .cf-btn {
-          background: #a91f27;
-          color: #fff;
-          font-family: var(--font-space-mono), monospace;
-          font-size: 11px;
-          letter-spacing: 0.4em;
-          text-transform: uppercase;
-          padding: 14px 32px;
-          transition: background 0.3s;
-        }
-        .cf-btn:hover { background: #8a1920; }
+        .cf-mono    { font-family: var(--font-space-mono), monospace; }
       `}</style>
 
-      <form onSubmit={handleSubmit} className="space-y-6 mt-4">
-        {/* Honeypot Field */}
-        <div style={{ display: "none" }} aria-hidden="true">
-          <label htmlFor="bot-field">Don&apos;t fill this out if you&apos;re human:</label>
-          <input
-            type="text"
-            id="bot-field"
-            name="bot-field"
-            value={botField}
-            onChange={(e) => setBotField(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-          />
+      {/* Form header */}
+      <div className="mb-8 pb-6 border-b border-black/[0.08]">
+        <div className="flex items-center gap-3 mb-2">
+          <div className="w-4 h-px bg-[#c62931]" />
+          <span className="cf-mono text-[#c62931] text-[10px] tracking-[0.4em] uppercase">
+            Inquiry Form
+          </span>
         </div>
+        <h3 className="cf-display font-bold uppercase text-[#1a1a1a] text-2xl">
+          Send Us a Message
+        </h3>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        {/* First & Last Name */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="firstName" className={labelClass}>
+              First Name *
+            </label>
+            <input
+              id="firstName"
+              type="text"
+              name="firstName"
+              autoComplete="given-name"
+              maxLength={100}
+              placeholder="John"
+              value={formData.firstName}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="lastName" className={labelClass}>
+              Last Name *
+            </label>
+            <input
+              id="lastName"
+              type="text"
+              name="lastName"
+              autoComplete="family-name"
+              maxLength={100}
+              placeholder="Doe"
+              value={formData.lastName}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        {/* Email & Phone */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="email" className={labelClass}>
+              Email *
+            </label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              autoComplete="email"
+              maxLength={100}
+              placeholder="john.doe@example.com"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="phone" className={labelClass}>
+              Phone *
+            </label>
+            <input
+              id="phone"
+              type="tel"
+              name="phone"
+              autoComplete="tel"
+              maxLength={30}
+              placeholder="(555) 123-4567"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        {/* Company */}
         <div>
-          <label htmlFor="name" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
-            Name
+          <label htmlFor="company" className={labelClass}>
+            Company Name <span className="text-[#595959]">(Optional)</span>
           </label>
           <input
+            id="company"
             type="text"
-            id="name"
-            name="name"
-            placeholder="Your Name"
-            value={formData.name}
+            name="company"
+            autoComplete="organization"
+            maxLength={100}
+            placeholder="Your Company Inc."
+            value={formData.company}
             onChange={handleChange}
-            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
-            required
+            className={inputClass}
           />
         </div>
+
+        {/* Message */}
         <div>
-          <label htmlFor="email" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
-            Email
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={handleChange}
-            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
-            required
-          />
-        </div>
-        <div>
-          <label htmlFor="phone" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
-            Phone
-          </label>
-          <input
-            type="text"
-            id="phone"
-            name="phone"
-            placeholder="Phone Number"
-            value={formData.phone}
-            onChange={handleChange}
-            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999]"
-          />
-        </div>
-        <div>
-          <label htmlFor="message" className="cf-mono text-[#a91f27] text-[10px] tracking-widest uppercase block mb-2">
-            Message
+          <label htmlFor="message" className={labelClass}>
+            Message *
           </label>
           <textarea
             id="message"
             name="message"
-            placeholder="Your Message"
+            maxLength={2000}
+            placeholder="Write your message here..."
+            rows={4}
             value={formData.message}
             onChange={handleChange}
-            rows={4}
-            className="cf-mono cf-input w-full bg-transparent outline-hidden py-3 text-[#1a1a1a] text-sm placeholder-[#999] resize-none"
             required
+            className={inputClass}
           />
         </div>
-        <button type="submit" className="cf-btn">
-          Submit
+
+        {/* Honeypot */}
+        <input
+          type="text"
+          name="gotcha"
+          value={formData.gotcha}
+          onChange={handleChange}
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+
+        {/* Submit */}
+        <button
+          type="submit"
+          disabled={submitting}
+          className="cf-mono w-full bg-[#c62931] hover:bg-[#a91f27] disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs tracking-widest uppercase py-4 px-8 flex items-center justify-center gap-2 transition-colors duration-200 cursor-pointer"
+        >
+          {submitting ? "Sending..." : "Submit Inquiry"}
+          <ArrowUpRight className="w-4 h-4" />
         </button>
 
-        {submitted && (
-          <p role="alert" aria-live="polite" className="cf-mono mt-4 text-green-700 text-sm">
-            Thank you! Message sent.
-          </p>
-        )}
-        {error && (
-          <p role="alert" aria-live="polite" className="cf-mono mt-4 text-[#a91f27] text-sm">
-            Something went wrong. Please try again.
-          </p>
+        {/* Status */}
+        {status && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`border-l-2 pl-4 py-1 ${
+              status.includes("successfully")
+                ? "border-green-600 text-green-700"
+                : status === "Sending..."
+                  ? "border-[#c62931] text-[#555]"
+                  : "border-[#c62931] text-[#c62931]"
+            }`}
+          >
+            <p className="cf-mono text-xs">{status}</p>
+          </div>
         )}
       </form>
-    </>
+    </motion.div>
   );
-}
+};
+
+export default ContactForm;

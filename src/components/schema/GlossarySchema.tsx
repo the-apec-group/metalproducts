@@ -1,4 +1,3 @@
-"use client";
 import SchemaMarkup from "./SchemaMarkup";
 
 export default function GlossarySchema() {
@@ -17,10 +16,16 @@ export default function GlossarySchema() {
         "@type": "Organization",
         "@id": "https://www.metalproductsusa.com#organization",
         name: "Metal Products Company",
+        alternateName: ["Metal Products USA", "MPC Tanks", "Metal Products Co."],
         url: "https://www.metalproductsusa.com",
         logo: {
           "@type": "ImageObject",
           url: "https://www.metalproductsusa.com/images/logos/Logo_MPC_Main.png",
+        },
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
         },
         address: {
           "@type": "PostalAddress",
@@ -83,7 +88,7 @@ export default function GlossarySchema() {
             name: "Fireguard® Tank",
             description:
               "Fireguard® is a Steel Tank Institute (STI) licensed, UL 2085 listed thermally insulated double-wall aboveground storage tank featuring lightweight monolithic thermal insulation between walls that restricts temperature rise during a two-hour catastrophic fire.",
-            url: "https://www.metalproductsusa.com/above-ground-tanks",
+            url: "https://www.metalproductsusa.com/above-ground-tanks/fireguard-ul-2085",
           },
           {
             "@type": "DefinedTerm",
@@ -91,7 +96,7 @@ export default function GlossarySchema() {
             name: "Flameshield® Tank",
             description:
               "Flameshield® is a Steel Tank Institute (STI) manufactured double-wall aboveground tank tested under UL 142 with a 2-hour fire endurance rating, providing 110% secondary containment without requiring heavy insulating concrete slurry.",
-            url: "https://www.metalproductsusa.com/above-ground-tanks",
+            url: "https://www.metalproductsusa.com/above-ground-tanks/flameshield-ul-142",
           },
           {
             "@type": "DefinedTerm",
@@ -107,7 +112,7 @@ export default function GlossarySchema() {
             name: "STI-P3® Standard",
             description:
               "STI-P3® is a Steel Tank Institute standard for underground steel tanks incorporating three levels of corrosion defense: heavy-duty dielectric coating, electrical isolation bushings at all pipe connections, and pre-engineered sacrificial zinc or magnesium anodes.",
-            url: "https://www.metalproductsusa.com/underground-tanks",
+            url: "https://www.metalproductsusa.com/underground-tanks/sti-p3",
           },
           {
             "@type": "DefinedTerm",
@@ -115,7 +120,7 @@ export default function GlossarySchema() {
             name: "ACT-100® / ACT-100-U®",
             description:
               "ACT-100® and ACT-100-U® designate composite underground steel tanks factory-clad with 100 mils of glass-fiber-reinforced polyester or polyurethane resin, eliminating the need for underground sacrificial anodes while retaining steel structural strength.",
-            url: "https://www.metalproductsusa.com/underground-tanks",
+            url: "https://www.metalproductsusa.com/underground-tanks/act-100",
           },
           {
             "@type": "DefinedTerm",

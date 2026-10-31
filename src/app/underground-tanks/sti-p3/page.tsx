@@ -1,316 +1,249 @@
-import React from "react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ShieldCheck,
-  Droplets,
-  Award,
-  FileText,
-  Download,
-  ChevronRight,
-  CheckCircle2,
-  HardHat,
-  ArrowRight,
-  ExternalLink,
-  Zap,
-} from "lucide-react";
-import CTA from "@/app/contact/sections/cta";
+import { Shield, Zap, CheckCircle2, FileText, ArrowRight, Phone } from "lucide-react";
+import Cta from "@/app/home/sections/cta";
 
 export const metadata: Metadata = {
-  title: "STI-P3® Underground Tanks – Cathodically Protected UST | Metal Products USA",
+  title: "STI-P3® Cathodically Protected Underground Tanks | Metal Products Company",
   description:
-    "STI-P3® UL 58 & UL 1746 underground steel storage tanks manufactured in Suwanee, GA. Pre-engineered cathodic protection with sacrificial anodes and 30-year warranty.",
-  keywords: [
-    "STI-P3 underground tank",
-    "STI-P3 UST manufacturer",
-    "cathodically protected underground tank",
-    "UL 58 UL 1746 fuel storage tank",
-    "underground fuel tank Georgia",
-    "Metal Products USA Suwanee GA",
-  ],
-  robots: "index,follow",
+    "Licensed STI-P3® underground steel storage tanks (UL 58 & UL 1746 Part 1) with triple corrosion protection: dielectric coating, electrical isolation bushings, and sacrificial zinc/magnesium anodes.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/underground-tanks/sti-p3",
   },
+  openGraph: {
+    title: "STI-P3® Cathodically Protected Underground Tanks | Metal Products Company",
+    description:
+      "Licensed STI-P3® underground steel storage tanks (UL 58 & UL 1746 Part 1) with triple corrosion protection.",
+    url: "https://www.metalproductsusa.com/underground-tanks/sti-p3",
+    siteName: "Metal Products Company",
+    images: [
+      {
+        url: "https://www.metalproductsusa.com/images/backgrounds/tanks/Hero_Underground.webp",
+        width: 1200,
+        height: 630,
+        alt: "STI-P3 Cathodically Protected Underground Storage Tanks",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "STI-P3® Cathodically Protected Underground Tanks | Metal Products USA",
+    description:
+      "UL 58 and UL 1746 Part 1 underground steel storage tanks with triple corrosion defense.",
+    images: [
+      "https://www.metalproductsusa.com/images/backgrounds/tanks/Hero_Underground.webp",
+    ],
+  },
 };
 
-const StiP3Page: React.FC = () => {
-  const schemaData = {
+const stip3Specs = [
+  { label: "Governing Standards", value: "UL 58 & UL 1746 Part 1 (STI-P3® Specification)" },
+  { label: "Corrosion Defense 1", value: "Heavy-Duty Dielectric Polyurethane or Coal-Tar Epoxy Coating" },
+  { label: "Corrosion Defense 2", value: "Pre-Engineered Galvanic Zinc or Magnesium Sacrificial Anodes" },
+  { label: "Corrosion Defense 3", value: "Factory-Installed Nylon Dielectric Isolation Bushings on All Openings" },
+  { label: "Wall Configurations", value: "Single-Wall or 300° / 360° Double-Wall with Continuous Interstitial Monitoring" },
+  { label: "Capacity Range", value: "550 Gallons to 50,000+ Gallons (Single or Multi-Compartment)" },
+  { label: "Regulatory Compliance", value: "EPA 40 CFR Part 280, PEI RP100, NACE SP0285, TCEQ Chapter 334" },
+  { label: "Warranty Coverage", value: "30-Year STI Limited Structural & External Corrosion Warranty" },
+];
+
+const faqs = [
+  {
+    q: "What are the three corrosion protection mechanisms in an STI-P3® tank?",
+    a: "The 'P3' in STI-P3® stands for three integrated layers of subsurface corrosion defense: (1) a high-build dielectric exterior coating applied over commercial grit-blasted steel, (2) factory-installed nylon bushings that electrically isolate the tank from connected steel piping so stray currents cannot enter, and (3) weld-attached zinc or magnesium sacrificial anodes that provide continuous galvanic cathodic protection.",
+  },
+  {
+    q: "How is an STI-P3® tank monitored for compliance after burial?",
+    a: "Double-wall STI-P3® tanks include a dedicated interstitial monitoring riser port between the inner and outer steel shells, enabling continuous electronic liquid sensing, vacuum monitoring, or hydrostatic brine monitoring under EPA 40 CFR Part 280. Cathodic potential can also be verified at grade using a standard reference electrode.",
+  },
+  {
+    q: "When should I choose STI-P3® vs. ACT-100® composite underground tanks?",
+    a: "STI-P3® is the industry benchmark for standard commercial and retail fueling soils where verifiable galvanic cathodic protection is desired at a highly competitive price point. ACT-100® (100-mil FRP composite cladding) is preferred in high stray-current zones (such as near electric rail lines) or corrosive soils where owners want to eliminate periodic cathodic anode testing.",
+  },
+];
+
+export default function StiP3Page() {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Product",
         "@id": "https://www.metalproductsusa.com/underground-tanks/sti-p3#product",
-        name: "STI-P3® Cathodically Protected Underground Storage Tank",
-        description:
-          "Pre-engineered steel UST featuring Triple Protection anti-corrosion defense: sacrificial zinc/magnesium anodes, dielectric coating, and electrical isolation bushings.",
-        brand: {
-          "@type": "Brand",
-          name: "Steel Tank Institute / STI-P3®",
-        },
+        name: "STI-P3® Cathodically Protected Steel Underground Storage Tank",
+        brand: { "@type": "Brand", name: "Steel Tank Institute (STI) / Metal Products Company" },
         manufacturer: {
           "@type": "Organization",
-          name: "Metal Products USA",
+          name: "Metal Products Company",
           url: "https://www.metalproductsusa.com",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "725 Main Street",
-            addressLocality: "Suwanee",
-            addressRegion: "GA",
-            postalCode: "30024",
-            addressCountry: "US",
+          parentOrganization: {
+            "@type": "Organization",
+            name: "The APEC Group",
+            url: "https://www.theapecgroup.com",
           },
         },
-        category: "Underground Fuel Storage Tanks",
-        offers: {
-          "@type": "AggregateOffer",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: "https://www.metalproductsusa.com/contact",
-        },
+        description:
+          "UL 58 and UL 1746 Part 1 certified underground steel storage tank featuring STI-P3® triple corrosion defense: dielectric coating, electrical isolation bushings, and sacrificial galvanic anodes.",
+        category: "Underground Storage Tanks (UST)",
+        url: "https://www.metalproductsusa.com/underground-tanks/sti-p3",
+        additionalProperty: stip3Specs.map((s) => ({
+          "@type": "PropertyValue",
+          name: s.label,
+          value: s.value,
+        })),
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://www.metalproductsusa.com",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Underground Tanks",
-            item: "https://www.metalproductsusa.com/underground-tanks",
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: "STI-P3®",
-            item: "https://www.metalproductsusa.com/underground-tanks/sti-p3",
-          },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.metalproductsusa.com" },
+          { "@type": "ListItem", position: 2, name: "Underground Tanks", item: "https://www.metalproductsusa.com/underground-tanks" },
+          { "@type": "ListItem", position: 3, name: "STI-P3® Underground Tanks", item: "https://www.metalproductsusa.com/underground-tanks/sti-p3" },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
       },
     ],
   };
 
-  const specs = [
-    { label: "UL Standard", value: "UL 58 & UL 1746 Part 1" },
-    { label: "STI License", value: "STI-P3® Licensed Manufacturer" },
-    { label: "Corrosion Defense", value: "Triple Protection: Anodes + Coating + Bushings" },
-    { label: "Cathodic Protection", value: "Sacrificial Zinc or Magnesium Anodes" },
-    { label: "Exterior Barrier", value: "High-Dielectric Polyurethane / Coal Tar Epoxy" },
-    { label: "Capacity Range", value: "550 to 50,000+ Gallons" },
-    { label: "Wall Construction", value: "Single or Double-Wall (Type I / Type II)" },
-    { label: "Warranty", value: "30-Year STI Limited Warranty" },
-    { label: "Compliance", value: "EPA 40 CFR Part 280, NFPA 30, PEI RP100" },
-    { label: "Manufacturing Location", value: "Suwanee, Georgia, USA" },
-  ];
-
   return (
-    <main className="min-h-screen bg-[#111] text-white pt-24">
-      {/* Schema Script */}
+    <main id="main-content" className="bg-[#f7f4f0] text-[#1a1a1a]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-28 overflow-hidden border-b border-white/8">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-[#c62931]/15 via-transparent to-transparent pointer-events-none" />
-
-        <div className="max-w-[1440px] mx-auto px-6 md:px-16 relative z-10">
-          {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-white/50 mb-8">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/underground-tanks" className="hover:text-white transition-colors">Underground Tanks</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#c62931]">STI-P3®</span>
+      <section className="relative bg-[#111] text-white pt-36 pb-24 border-b-4 border-[#c62931]">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-16">
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs font-mono uppercase tracking-widest text-white/75">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <span className="mx-2">/</span>
+            <Link href="/underground-tanks" className="hover:text-white">Underground Tanks</Link>
+            <span className="mx-2">/</span>
+            <span className="text-[#e0525a]">STI-P3® Cathodic</span>
           </nav>
 
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#c62931]/10 border border-[#c62931]/30 text-[#c62931] font-mono text-xs uppercase tracking-wider mb-6">
-              <Award className="w-4 h-4" />
-              Steel Tank Institute Licensed Technology
-            </div>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.05] mb-6">
-              STI-P3® <span className="text-[#c62931]">Underground</span> Storage Tanks
-            </h1>
-            <p className="font-mono text-white/70 text-base md:text-lg leading-relaxed mb-8 max-w-3xl">
-              Engineered and fabricated in Suwanee, GA. STI-P3® is the most proven underground storage tank system 
-              in petroleum retail history. Features factory pre-engineered sacrificial anodes, a high-dielectric coating, 
-              and dielectric isolation bushings for complete electrochemical defense without external power sources.
+          <div className="inline-flex items-center gap-2 bg-[#c62931]/20 border border-[#c62931] px-3.5 py-1.5 text-xs font-mono uppercase tracking-widest text-[#ff8a90] mb-6">
+            <Zap className="w-4 h-4" /> STI Licensed Fabricator • UL 58 & UL 1746 Part 1 UST
+          </div>
+
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.05] mb-6">
+            STI-P3® <span className="text-[#c62931]">Cathodically Protected</span> Underground Tanks
+          </h1>
+
+          <p className="text-white/80 text-lg md:text-xl max-w-3xl leading-relaxed mb-10">
+            Engineered and fabricated in Suwanee, GA by Metal Products Company. STI-P3® underground steel storage tanks combine heavy-gauge UL 58 structural strength with triple-layer UL 1746 Part 1 corrosion defense—protecting retail fuel stations, municipal fleets, and industrial depots across the United States.
+          </p>
+
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 bg-[#c62931] hover:bg-[#a82027] text-white font-mono text-xs uppercase tracking-widest px-7 py-4 transition"
+            >
+              Request STI-P3® Quote <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="/pdfs/Elutron_Install_Instructions.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-white/30 hover:border-white text-white font-mono text-xs uppercase tracking-widest px-7 py-4 transition"
+            >
+              <FileText className="w-4 h-4" /> Download UST Installation Guide (PDF)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 max-w-[1440px] mx-auto px-6 md:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-7 bg-white p-8 md:p-12 border border-black/10 shadow-xs">
+            <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight mb-2">
+              STI-P3® Engineering & UL 1746 Specifications
+            </h2>
+            <p className="text-sm text-[#555] mb-8">
+              Every STI-P3® tank manufactured by Metal Products Company undergoes Holiday dielectric spark testing, air-soap seam testing, and STI quality certification prior to shipment.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-[#c62931] hover:bg-[#a91f27] text-white px-7 py-3.5 font-mono text-sm font-semibold uppercase tracking-wider transition-colors shadow-lg shadow-[#c62931]/20"
-              >
-                Request UST Pricing
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href="/pdfs/Installation_Instructions-R912.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-white/20 hover:border-white/50 bg-white/5 text-white/90 px-6 py-3.5 font-mono text-sm uppercase tracking-wider transition-colors"
-              >
-                <Download className="w-4 h-4 text-[#c62931]" />
-                Download Installation Guide (PDF)
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Triple Protection Architecture */}
-      <section className="py-20 bg-[#161616] border-b border-white/8">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-16">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="font-mono text-[#c62931] text-xs uppercase tracking-[0.3em] block mb-2">
-              Patented Defense
-            </span>
-            <h2 className="text-3xl font-serif uppercase font-bold text-white">
-              The STI-P3® Triple Protection System
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-[#111] p-8 border border-white/10 hover:border-[#c62931]/50 transition-colors">
-              <Zap className="w-8 h-8 text-[#c62931] mb-4" />
-              <h3 className="font-serif text-lg font-bold uppercase mb-2">1. Sacrificial Anodes</h3>
-              <p className="font-mono text-xs text-white/60 leading-relaxed">
-                Specially formulated zinc or magnesium anodes are welded directly to the tank heads at our factory. They provide self-powered cathodic protection, sacrificing themselves to preserve the steel shell.
-              </p>
-            </div>
-
-            <div className="bg-[#111] p-8 border border-white/10 hover:border-[#c62931]/50 transition-colors">
-              <Droplets className="w-8 h-8 text-[#c62931] mb-4" />
-              <h3 className="font-serif text-lg font-bold uppercase mb-2">2. Dielectric Coating</h3>
-              <p className="font-mono text-xs text-white/60 leading-relaxed">
-                A tough, 100-mil high-solids polyurethane or coal tar epoxy coating forms an impenetrable barrier between the steel and corrosive soils, resisting moisture, chemicals, and mechanical abrasion.
-              </p>
-            </div>
-
-            <div className="bg-[#111] p-8 border border-white/10 hover:border-[#c62931]/50 transition-colors">
-              <ShieldCheck className="w-8 h-8 text-[#c62931] mb-4" />
-              <h3 className="font-serif text-lg font-bold uppercase mb-2">3. Dielectric Isolation</h3>
-              <p className="font-mono text-xs text-white/60 leading-relaxed">
-                Nylon isolation bushings and dielectric flange gaskets insulate all tank connections from piping, ensuring stray electrical currents from pumps or utilities cannot enter or discharge from the tank.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Engineering Specs & Details */}
-      <section className="py-20 max-w-[1440px] mx-auto px-6 md:px-16">
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Spec Table */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-5 h-px bg-[#c62931]" />
-              <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-[#c62931]">
-                Technical Data Sheet
-              </h2>
-            </div>
-            <h3 className="font-serif text-2xl md:text-3xl font-bold uppercase mb-6">
-              STI-P3® Underground Parameters
-            </h3>
-
-            <div className="border border-white/10 divide-y divide-white/8 bg-[#161616]">
-              {specs.map((s, i) => (
-                <div key={i} className="flex justify-between items-center p-4 text-xs font-mono">
-                  <span className="text-white/60">{s.label}</span>
-                  <span className="text-white font-medium text-right">{s.value}</span>
+            <div className="divide-y divide-black/10">
+              {stip3Specs.map((spec) => (
+                <div key={spec.label} className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <dt className="sm:col-span-5 font-mono text-xs uppercase tracking-wider text-[#c62931] font-semibold">
+                    {spec.label}
+                  </dt>
+                  <dd className="sm:col-span-7 text-sm font-medium text-[#1a1a1a]">
+                    {spec.value}
+                  </dd>
                 </div>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/pdfs/Installation_Instructions-R912.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-xs text-[#c62931] hover:underline"
-              >
-                <FileText className="w-4 h-4" />
-                STI-P3 Installation & Testing Instructions (PDF)
-              </a>
-            </div>
           </div>
 
-          {/* Applications & Ecosystem Context */}
-          <div className="space-y-8">
-            <div className="bg-[#161616] p-8 border border-white/10">
-              <h3 className="font-serif text-xl font-bold uppercase mb-4 text-white">
-                Primary Fuel Applications
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[#1a1a1a] text-white p-8 border-t-4 border-[#c62931]">
+              <Shield className="w-8 h-8 text-[#c62931] mb-4" />
+              <h3 className="text-xl font-bold uppercase mb-3">
+                Triple Corrosion Protection (P3)
               </h3>
-              <ul className="space-y-3 font-mono text-xs text-white/70">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
-                  <span>Retail petroleum gas stations & convenience store chains (C-stores)</span>
+              <ul className="space-y-3 text-sm text-white/80">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] shrink-0 mt-1" />
+                  <span><strong>1. Dielectric Coating:</strong> High-build polyurethane or coal-tar epoxy shields the grit-blasted steel shell from soil moisture.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
-                  <span>Highway commercial truck stops, travel plazas, and rest facilities</span>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] shrink-0 mt-1" />
+                  <span><strong>2. Electrical Isolation:</strong> Nylon bushings on all NPT bungs and flanges block stray electrical currents from connected piping.</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
-                  <span>Alternative fuels: Ethanol blends (E10, E15, E85), biodiesel (B20, B100), and DEF</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#c62931] mt-0.5 shrink-0" />
-                  <span>Government, municipal, and public transit bus/train maintenance facilities</span>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#c62931] shrink-0 mt-1" />
+                  <span><strong>3. Sacrificial Anodes:</strong> Weld-attached zinc or magnesium anodes provide continuous galvanic cathodic protection.</span>
                 </li>
               </ul>
             </div>
 
-            {/* Ecosystem Installation Callout */}
-            <div className="bg-[#1a1414] p-8 border-l-4 border-[#c62931] border border-white/10">
-              <div className="flex items-center gap-2 mb-3">
-                <HardHat className="w-5 h-5 text-[#c62931]" />
-                <h4 className="font-serif text-lg font-bold uppercase text-white">
-                  Turnkey Installation & Regulatory Testing
-                </h4>
-              </div>
-              <p className="font-mono text-xs text-white/70 leading-relaxed mb-4">
-                Metal Products USA manufactures STI-P3® tanks in Suwanee, GA and coordinates heavy freight 
-                directly to your job site. For certified PEI RP100 installation, Morrison Bros. sumps, cathodic 
-                anode monitoring, and environmental compliance, coordinate with our network partners:
+            <div className="bg-white p-8 border border-black/10">
+              <h3 className="text-lg font-bold uppercase mb-2">Compare with ACT-100® Composite USTs</h3>
+              <p className="text-sm text-[#555] leading-relaxed mb-4">
+                Installing in high-corrosivity or stray-current soil? Explore our{" "}
+                <Link href="/underground-tanks/act-100" className="text-[#c62931] underline font-semibold">
+                  ACT-100® & ACT-100-U® Composite Underground Tanks
+                </Link>.
               </p>
-              <div className="flex flex-wrap gap-4 font-mono text-xs">
-                <a
-                  href="https://www.theapecgroup.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 transition-colors"
-                >
-                  The APEC Group (Installation & Equipment)
-                  <ExternalLink className="w-3.5 h-3.5 text-[#c62931]" />
-                </a>
-                <a
-                  href="https://geopetroleum.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 transition-colors"
-                >
-                  Geo Petroleum (Canopy & Compliance)
-                  <ExternalLink className="w-3.5 h-3.5 text-[#c62931]" />
-                </a>
-              </div>
+              <a
+                href="tel:7709458383"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#c62931] font-bold"
+              >
+                <Phone className="w-4 h-4" /> Call Engineering Sales: (770) 945-8383
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <CTA />
+      <section className="py-16 bg-white border-t border-black/10">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-16">
+          <h2 className="text-2xl md:text-3xl font-bold uppercase mb-8">
+            Frequently Asked Questions: STI-P3® Underground Tanks
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {faqs.map((item) => (
+              <div key={item.q} className="bg-[#f7f4f0] p-6 border-l-2 border-[#c62931]">
+                <h3 className="font-bold text-base mb-3 text-[#1a1a1a]">{item.q}</h3>
+                <p className="text-sm text-[#444] leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Cta />
     </main>
   );
-};
-
-export default StiP3Page;
+}

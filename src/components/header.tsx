@@ -1,329 +1,356 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
 
-const tankDropdownLinks = [
-  { label: "Above Ground Tanks", path: "/above-ground-tanks" },
-  { label: "Underground Tanks", path: "/underground-tanks" },
-  { label: "Oil & Water Separator", path: "/oil-and-water-separator" },
+const tankLinks = [
+  { name: "UNDERGROUND TANKS", href: "/underground-tanks" },
+  { name: "ABOVE GROUND TANKS", href: "/above-ground-tanks" },
+  { name: "OIL & WATER SEPARATOR", href: "/oil-and-water-separator" },
+  { name: "OILFIELD TANKS", href: "/oilfield-tanks-resources" },
 ];
 
 const Header: React.FC = () => {
-  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [tanksDropdownOpen, setTanksDropdownOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [tanksOpen, setTanksOpen] = useState(false);
   const [mobileTanksOpen, setMobileTanksOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const toggleMenu = () => setIsOpen(!isOpen);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsVisible(lastScrollY > currentScrollY || currentScrollY < 10);
-      setLastScrollY(currentScrollY);
-      setScrolled(currentScrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, [pathname]);
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setTanksDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const navLinks = [
-    { label: "HOME", path: "/" },
-    { label: "ABOUT", path: "/about" },
-    { label: "TANKS", path: "/oilfield-tanks-resources", hasDropdown: true },
-    { label: "RESOURCES", path: "/resources" },
-    { label: "CONTACT", path: "/contact" },
-  ];
-
-  const isTanksActive =
-    pathname.startsWith("/oilfield-tanks-resources") ||
-    tankDropdownLinks.some((l) => pathname.startsWith(l.path));
+  const isTankActive = tankLinks.some((t) => pathname === t.href);
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isVisible ? "translate-y-0" : "-translate-y-full"
-      } ${
-        scrolled
-          ? "bg-[#f7f4f0]/95 backdrop-blur-md shadow-[0_2px_20px_rgba(0,0,0,0.08)]"
-          : "bg-[#f7f4f0]/80 backdrop-blur-xs"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? "bg-[#111111]/95 backdrop-blur-md border-b border-white/8 py-3 shadow-[0_4px_32px_rgba(0,0,0,0.4)]"
+          : "bg-linear-to-b from-black/75 via-black/40 to-transparent py-5"
       }`}
     >
-      {/* Top accent line */}
-      <div className="h-[3px] bg-linear-to-r from-[#a91f27] via-[#a91f27] to-[#a91f27]/30" />
+      <style>{`
+        .hdr-display { font-family: var(--font-oswald), sans-serif; }
+        .hdr-mono    { font-family: var(--font-space-mono), monospace; }
 
-      {/* Desktop Header */}
-      <div className="hidden md:flex items-center justify-between max-w-[1440px] mx-auto px-8 lg:px-16 py-3">
+        .hdr-link {
+          position: relative;
+        }
+        .hdr-link::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          width: 100%;
+          height: 1.5px;
+          background: #c62931;
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.25s ease;
+        }
+        .hdr-link:hover::after,
+        .hdr-link.active::after {
+          transform: scaleX(1);
+        }
+      `}</style>
+
+      {/* Top accent line when scrolled */}
+      {isScrolled && (
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-[#c62931] via-[#c62931]/50 to-transparent" />
+      )}
+
+      <div className="max-w-[1440px] mx-auto flex justify-between items-center px-6 md:px-16">
         {/* Logo */}
-        <Link href="/" className="flex items-center group">
-          <Image
-            src="/images/logos/Logo_MPC_Main.png"
-            alt="Metal Products USA Logo"
-            width={230}
-            height={70}
-            className="h-12 lg:h-14 w-auto transition-all duration-300 group-hover:scale-[1.02]"
-          />
-        </Link>
-
-        {/* Navigation */}
-        <nav className="flex items-center gap-8 lg:gap-12">
-          {navLinks.map(({ label, path, hasDropdown }) => {
-            const isActive =
-              path === "/" ? pathname === "/" : pathname.startsWith(path);
-
-            if (hasDropdown) {
-              return (
-                <div
-                  key={path}
-                  ref={dropdownRef}
-                  className="relative flex items-center"
-                  onMouseEnter={() => setTanksDropdownOpen(true)}
-                  onMouseLeave={() => setTanksDropdownOpen(false)}
-                  onFocus={() => setTanksDropdownOpen(true)}
-                  onBlur={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget)) {
-                      setTanksDropdownOpen(false);
-                    }
-                  }}
-                >
-                  <Link
-                    href={path}
-                    className={`hd-display hd-nav-link text-sm lg:text-[15px] font-medium uppercase tracking-[0.15em] transition-colors duration-300 ${
-                      isTanksActive
-                        ? "text-[#a91f27]"
-                        : "text-[#1a1a1a] hover:text-[#a91f27]"
-                    } ${isTanksActive ? "active" : ""}`}
-                  >
-                    {label}
-                  </Link>
-                  <button
-                    className={`ml-1.5 p-1 rounded-xs focus:outline-hidden focus:ring-2 focus:ring-[#a91f27]/50 transition-colors duration-300 ${
-                      isTanksActive ? "text-[#a91f27]" : "text-[#1a1a1a] hover:text-[#a91f27]"
-                    }`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setTanksDropdownOpen(!tanksDropdownOpen);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Escape") {
-                        setTanksDropdownOpen(false);
-                      }
-                    }}
-                    aria-haspopup="true"
-                    aria-expanded={tanksDropdownOpen}
-                    aria-label={`Toggle ${label} dropdown`}
-                  >
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        tanksDropdownOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {/* Dropdown Panel */}
-                  <div
-                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-4 w-60 transition-all duration-200 ${
-                      tanksDropdownOpen
-                        ? "opacity-100 translate-y-0 pointer-events-auto"
-                        : "opacity-0 -translate-y-2 pointer-events-none"
-                    }`}
-                  >
-                    <div className="bg-[#f7f4f0] border border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.12)] overflow-hidden">
-                      <div className="py-2">
-                        {tankDropdownLinks.map(({ label, path }) => {
-                          const isItemActive = pathname.startsWith(path);
-                          return (
-                            <Link
-                              key={path}
-                              href={path}
-                              className={`hd-dropdown-item hd-display block px-5 py-3 text-sm font-medium uppercase tracking-widest transition-all duration-200 ${
-                                isItemActive
-                                  ? "active text-[#a91f27]"
-                                  : "text-[#1a1a1a] hover:text-[#a91f27]"
-                              }`}
-                            >
-                              {label}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={path}
-                href={path}
-                className={`hd-display hd-nav-link text-sm lg:text-[15px] font-medium uppercase tracking-[0.15em] transition-colors duration-300 ${
-                  isActive
-                    ? "text-[#a91f27] active"
-                    : "text-[#1a1a1a] hover:text-[#a91f27]"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-
-          {/* CTA Button */}
-          <Link
-            href="/contact"
-            className="hd-mono ml-4 px-5 py-2.5 bg-[#a91f27] text-white text-xs tracking-[0.2em] uppercase hover:bg-[#8a1920] transition-colors duration-300"
-          >
-            Get Quote
-          </Link>
-        </nav>
-      </div>
-
-      {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between px-6 py-3">
-        <Link href="/">
-          <Image
-            src="/images/logos/Logo_MPC_Main.png"
-            alt="Metal Products USA Logo"
-            width={180}
-            height={60}
-            className="h-10 w-auto"
-          />
-        </Link>
-
-        <button
-          className="relative w-8 h-8 flex items-center justify-center text-[#a91f27] focus:outline-hidden"
-          onClick={toggleMenu}
-          aria-label="Toggle Menu"
-        >
-          <div className="relative w-6 h-5 flex flex-col justify-between">
-            <span
-              className={`block h-0.5 w-full bg-current transition-all duration-300 origin-center ${
-                isOpen ? "rotate-45 translate-y-2" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-full bg-current transition-all duration-300 ${
-                isOpen ? "opacity-0 scale-0" : ""
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-full bg-current transition-all duration-300 origin-center ${
-                isOpen ? "-rotate-45 -translate-y-2" : ""
-              }`}
+        <Link href="/" className="shrink-0">
+          <div className="relative h-14 w-36 md:h-16 md:w-44 transition-all duration-300">
+            <Image
+              src="/images/logos/Logo_MPC_NoColor.png"
+              alt="Metal Products Company Logo"
+              fill
+              sizes="(max-width: 768px) 144px, 176px"
+              className="object-contain"
+              priority
             />
           </div>
+        </Link>
+
+        {/* Desktop Nav */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden md:flex items-center gap-8"
+        >
+          {/* Home */}
+          <Link
+            href="/"
+            className={`hdr-link hdr-mono text-xs tracking-[0.2em] uppercase transition-colors duration-200 ${
+              pathname === "/"
+                ? "text-white active"
+                : "text-white/75 hover:text-white"
+            }`}
+          >
+            Home
+          </Link>
+
+          {/* Tanks Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setTanksOpen(true)}
+            onMouseLeave={() => setTanksOpen(false)}
+          >
+            <button
+              type="button"
+              aria-expanded={tanksOpen}
+              aria-haspopup="true"
+              onClick={() => setTanksOpen((prev) => !prev)}
+              className={`hdr-link hdr-mono flex items-center gap-1.5 text-xs tracking-[0.2em] uppercase transition-colors duration-200 cursor-pointer ${
+                isTankActive || tanksOpen
+                  ? "text-white active"
+                  : "text-white/75 hover:text-white"
+              }`}
+            >
+              Tanks
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  tanksOpen ? "rotate-180 text-[#c62931]" : ""
+                }`}
+              />
+            </button>
+
+            {/* Dropdown panel */}
+            <div
+              className={`absolute left-0 top-full pt-3 w-64 transition-all duration-200 ${
+                tanksOpen
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 -translate-y-2 pointer-events-none"
+              }`}
+            >
+              <div className="bg-[#111111] border border-white/10 border-t-2 border-t-[#c62931] shadow-[0_16px_48px_rgba(0,0,0,0.6)]">
+                {tankLinks.map((sub, i) => {
+                  const isActive = pathname === sub.href;
+                  return (
+                    <Link
+                      key={sub.href}
+                      href={sub.href}
+                      className={`group flex items-center justify-between px-5 py-3.5 border-b border-white/6 last:border-0 transition-colors duration-150 ${
+                        isActive
+                          ? "bg-[#c62931]/15 text-[#c62931]"
+                          : "text-white/75 hover:bg-white/4 hover:text-white"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="hdr-mono text-[9px] text-white/50 tracking-widest">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="hdr-mono text-[10px] tracking-widest uppercase">
+                          {sub.name}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="w-3 h-3 text-[#c62931] opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0" />
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Resources */}
+          <Link
+            href="/resources"
+            className={`hdr-link hdr-mono text-xs tracking-[0.2em] uppercase transition-colors duration-200 ${
+              pathname === "/resources"
+                ? "text-white active"
+                : "text-white/75 hover:text-white"
+            }`}
+          >
+            Resources
+          </Link>
+
+          {/* Glossary */}
+          <Link
+            href="/glossary"
+            className={`hdr-link hdr-mono text-xs tracking-[0.2em] uppercase transition-colors duration-200 ${
+              pathname === "/glossary"
+                ? "text-white active"
+                : "text-white/75 hover:text-white"
+            }`}
+          >
+            Glossary
+          </Link>
+
+          {/* About */}
+          <Link
+            href="/about"
+            className={`hdr-link hdr-mono text-xs tracking-[0.2em] uppercase transition-colors duration-200 ${
+              pathname === "/about"
+                ? "text-white active"
+                : "text-white/75 hover:text-white"
+            }`}
+          >
+            About
+          </Link>
+
+          {/* Contact CTA button */}
+          <Link
+            href="/contact"
+            className={`hdr-mono text-xs tracking-[0.2em] uppercase px-5 py-2.5 border transition-all duration-200 ${
+              pathname === "/contact"
+                ? "bg-[#c62931] border-[#c62931] text-white"
+                : "border-[#c62931] text-white bg-[#c62931]/90 hover:bg-[#a91f27] hover:border-[#a91f27]"
+            }`}
+          >
+            Contact
+          </Link>
+        </nav>
+
+        {/* Mobile Hamburger — minimum 44x44px touch target (w-11 h-11) */}
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav-menu"
+          className="md:hidden flex flex-col justify-center items-center w-11 h-11 gap-1.5 cursor-pointer"
+        >
+          <span
+            className={`block h-0.5 bg-white transition-all duration-300 ${
+              isOpen ? "w-6 rotate-45 translate-y-2" : "w-6"
+            }`}
+          />
+          <span
+            className={`block h-0.5 bg-[#c62931] transition-all duration-300 ${
+              isOpen ? "w-0 opacity-0" : "w-4 self-end"
+            }`}
+          />
+          <span
+            className={`block h-0.5 bg-white transition-all duration-300 ${
+              isOpen ? "w-6 -rotate-45 -translate-y-2" : "w-6"
+            }`}
+          />
         </button>
       </div>
 
-      {/* Mobile Nav */}
-      <div
-        className={`md:hidden absolute top-full left-0 right-0 bg-[#f7f4f0] border-t border-black/10 shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-all duration-300 ${
-          isOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-4 pointer-events-none"
-        }`}
-      >
-        <nav className="flex flex-col py-6 px-6">
-          {navLinks.map(({ label, path, hasDropdown }) => {
-            const isActive =
-              path === "/" ? pathname === "/" : pathname.startsWith(path);
+      {/* Mobile Menu */}
+      {isOpen && (
+        <nav
+          id="mobile-nav-menu"
+          aria-label="Mobile Navigation"
+          className="md:hidden bg-[#111111] border-t border-white/8 border-b-2 border-b-[#c62931] px-6 py-6 flex flex-col gap-1"
+        >
+          {/* Home */}
+          <Link
+            href="/"
+            onClick={() => setIsOpen(false)}
+            className={`hdr-mono text-xs tracking-[0.2em] uppercase py-3 border-b border-white/6 transition-colors ${
+              pathname === "/"
+                ? "text-[#c62931]"
+                : "text-white/80 hover:text-white"
+            }`}
+          >
+            Home
+          </Link>
 
-            if (hasDropdown) {
-              return (
-                <div key={path} className="border-b border-black/5 py-4">
-                  <button
-                    onClick={() => setMobileTanksOpen(!mobileTanksOpen)}
-                    className={`hd-display flex items-center justify-between w-full uppercase text-base font-medium tracking-[0.15em] transition-colors duration-300 ${
-                      isTanksActive ? "text-[#a91f27]" : "text-[#1a1a1a]"
-                    }`}
-                  >
-                    {label}
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        mobileTanksOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <div
-                    className={`flex flex-col mt-3 ml-4 space-y-2 overflow-hidden transition-all duration-300 ${
-                      mobileTanksOpen
-                        ? "max-h-40 opacity-100"
-                        : "max-h-0 opacity-0"
-                    }`}
-                  >
-                    {tankDropdownLinks.map(({ label, path }) => {
-                      const isItemActive = pathname.startsWith(path);
-                      return (
-                        <Link
-                          key={path}
-                          href={path}
-                          onClick={() => {
-                            setIsOpen(false);
-                            setMobileTanksOpen(false);
-                          }}
-                          className={`hd-display text-sm font-medium uppercase tracking-widest pl-3 py-2 border-l-2 transition-all duration-200 ${
-                            isItemActive
-                              ? "text-[#a91f27] border-[#a91f27]"
-                              : "text-[#555] border-transparent hover:text-[#a91f27] hover:border-[#a91f27]/50"
-                          }`}
-                        >
-                          {label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            }
-
-            return (
-              <Link
-                key={path}
-                href={path}
-                onClick={() => setIsOpen(false)}
-                className={`hd-display border-b border-black/5 py-4 uppercase text-base font-medium tracking-[0.15em] transition-colors duration-300 ${
-                  isActive
-                    ? "text-[#a91f27]"
-                    : "text-[#1a1a1a] hover:text-[#a91f27]"
+          {/* Tanks accordion */}
+          <div className="border-b border-white/6">
+            <button
+              type="button"
+              aria-expanded={mobileTanksOpen}
+              aria-controls="mobile-tanks-submenu"
+              onClick={() => setMobileTanksOpen(!mobileTanksOpen)}
+              className={`hdr-mono w-full flex items-center justify-between text-xs tracking-[0.2em] uppercase py-3 transition-colors ${
+                isTankActive ? "text-[#c62931]" : "text-white/80"
+              }`}
+            >
+              <span>Tanks</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  mobileTanksOpen ? "rotate-180 text-[#c62931]" : ""
                 }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
+              />
+            </button>
 
-          {/* Mobile CTA */}
+            {mobileTanksOpen && (
+              <div
+                id="mobile-tanks-submenu"
+                className="pl-4 pb-3 flex flex-col gap-1 border-l border-[#c62931]/40 mb-2"
+              >
+                {tankLinks.map((sub, i) => (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`hdr-mono flex items-center gap-3 text-[11px] tracking-widest uppercase py-2 transition-colors ${
+                      pathname === sub.href
+                        ? "text-[#c62931]"
+                        : "text-white/75 hover:text-white"
+                    }`}
+                  >
+                    <span className="text-white/50 text-[9px]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {sub.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Resources */}
+          <Link
+            href="/resources"
+            onClick={() => setIsOpen(false)}
+            className={`hdr-mono text-xs tracking-[0.2em] uppercase py-3 border-b border-white/6 transition-colors ${
+              pathname === "/resources"
+                ? "text-[#c62931]"
+                : "text-white/80 hover:text-white"
+            }`}
+          >
+            Resources
+          </Link>
+
+          {/* Glossary */}
+          <Link
+            href="/glossary"
+            onClick={() => setIsOpen(false)}
+            className={`hdr-mono text-xs tracking-[0.2em] uppercase py-3 border-b border-white/6 transition-colors ${
+              pathname === "/glossary"
+                ? "text-[#c62931]"
+                : "text-white/80 hover:text-white"
+            }`}
+          >
+            Glossary
+          </Link>
+
+          {/* About */}
+          <Link
+            href="/about"
+            onClick={() => setIsOpen(false)}
+            className={`hdr-mono text-xs tracking-[0.2em] uppercase py-3 border-b border-white/6 transition-colors ${
+              pathname === "/about"
+                ? "text-[#c62931]"
+                : "text-white/80 hover:text-white"
+            }`}
+          >
+            About
+          </Link>
+
+          {/* Contact */}
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="hd-mono mt-6 py-3 bg-[#a91f27] text-white text-center text-xs tracking-[0.2em] uppercase hover:bg-[#8a1920] transition-colors duration-300"
+            className="hdr-mono text-xs tracking-[0.2em] uppercase mt-3 py-3 text-center bg-[#c62931] text-white hover:bg-[#a91f27] transition-colors"
           >
-            Get Quote
+            Contact Us
           </Link>
         </nav>
-      </div>
+      )}
     </header>
   );
 };

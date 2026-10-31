@@ -1,29 +1,56 @@
 // app/robots.txt/route.ts
 import { NextResponse } from "next/server";
 
-export function GET() {
-  const body = `
+export async function GET() {
+  const content = `# robots.txt for Metal Products Company (https://www.metalproductsusa.com)
 User-agent: *
-Disallow: /cgi-bin/
-Disallow: /admin/
-Disallow: /login
-Disallow: /register
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/llm
+Allow: /api/llm/about
+Allow: /api/llm/products
+Allow: /pdfs/
+Disallow: /_next/static/media/*.map
 
-# Block specific files from indexing
-Disallow: /pdfs/Flameshield_Product_Sheet.pdf
-Disallow: /_next/static/media/630c17af355fa44e-s.p.woff2
-Disallow: /pdfs/lf_10.pdf
-Disallow: /pdfs/64358249435378456110422c_900126_rev2002.pdf
-
-# Everything else allowed
+# AI & Generative Search Crawlers (Explicitly Allowed for GEO / RAG Indexing)
+User-agent: GPTBot
 Allow: /
 
-Sitemap: ${process.env.NEXT_PUBLIC_SITE_URL || "https://www.metalproductsusa.com"}/sitemap.xml
-  `.trim();
+User-agent: OAI-SearchBot
+Allow: /
 
-  return new NextResponse(body, {
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.metalproductsusa.com/sitemap.xml
+`;
+
+  return new NextResponse(content, {
     headers: {
-      "Content-Type": "text/plain",
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
     },
   });
 }
