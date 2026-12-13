@@ -130,3 +130,13 @@ Commit your code and push to the `main` branch. Vercel will auto-deploy the chan
 * **Important design decisions**: The site relies heavily on Tailwind CSS and Framer Motion. Maintain the premium, corporate look by keeping animations smooth and subtle.
 * **Things to be careful with**: The global navigation in `header.tsx` is complex due to sticky positioning and dropdowns. Test mobile and desktop views carefully when modifying it.
 * **Areas that need refactoring**: As the component library grows, consider organizing `src/components/` into subfolders (e.g., `ui`, `sections`, `forms`) for better maintainability.
+---
+
+## Enterprise Handover & Emergency Continuity
+
+> **Bus Factor = 1 Continuity Appendix** — Preserved original documentation above; added quick operational recovery details below for **Enterprise** (`/docs`).
+
+- **GitHub Org / Repo:** https://github.com/the-apec-group/metalproducts (Branch: `feat/argon-5-pillar-audit-remediation`)
+- **Hosting / Rollback:** Deployed on Vercel (`graphics02s-projects`). To roll back a bad release immediately, use **Enterprise → Overview → Vercel Deployment Radar → Rollback** or **Vercel → Deployments → Instant Rollback**.
+- **Admin Logins:** Check **Enterprise → Admin Vault** (`/vault`) for any admin portal, database, or third-party credentials (requires the offline Vault Master Passphrase).
+- **Uptime & Security:** Monitored automatically via **Enterprise → Traffic & Security** (`/security`) and **Incidents** (`/incidents`).
