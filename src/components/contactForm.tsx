@@ -20,6 +20,11 @@ const ContactForm: React.FC = () => {
   const [status, setStatus] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const lastSubmittedAt = useRef<number>(0);
+  const mountedAtRef = useRef<number>(0);
+
+  if (mountedAtRef.current === 0 && typeof window !== "undefined") {
+    mountedAtRef.current = Date.now();
+  }
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -29,11 +34,6 @@ const ContactForm: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (formData.gotcha) {
-      setStatus("Spam detected. Submission blocked.");
-      return;
-    }
 
     const now = Date.now();
     if (now - lastSubmittedAt.current < COOLDOWN_MS) {
@@ -50,7 +50,7 @@ const ContactForm: React.FC = () => {
     setStatus("Sending...");
 
     try {
-      const response = await fetch("https://formspree.io/f/mrbyzkvg", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -63,6 +63,9 @@ const ContactForm: React.FC = () => {
           phone: formData.phone.trim(),
           company: formData.company.trim(),
           message: formData.message.trim(),
+          _gotcha: formData.gotcha.trim(),
+          _jsToken: "mp-human-v1",
+          _elapsedMs: Date.now() - (mountedAtRef.current || Date.now()),
         }),
       });
 
