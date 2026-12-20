@@ -5,9 +5,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Petroleum & Storage Tank Technical Glossary | UL, STI & EPA Definitions",
+    "Storage Tank Glossary (UL, STI & EPA) | Metal Products",
   description:
-    "Comprehensive engineering glossary of aboveground (AST) and underground (UST) storage tank standards, UL 142 vs. UL 2085, Fireguard vs. Flameshield, STI-P3, ACT-100, and EPA SPCC definitions.",
+    "Engineering glossary of AST & UST storage tank standards: UL 142 vs. UL 2085, Fireguard vs. Flameshield, STI-P3, ACT-100, and EPA SPCC terms.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/glossary",
   },

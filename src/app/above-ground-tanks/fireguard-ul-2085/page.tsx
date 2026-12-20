@@ -4,9 +4,9 @@ import { Shield, Flame, CheckCircle2, FileText, ArrowRight, Phone } from "lucide
 import Cta from "@/app/home/sections/cta";
 
 export const metadata: Metadata = {
-  title: "Fireguard® UL 2085 Protected Aboveground Tanks | Metal Products Company",
+  title: "Fireguard® UL 2085 Aboveground Tanks | Metal Products",
   description:
-    "Licensed STI Fireguard® UL 2085 thermally insulated, double-wall steel aboveground storage tanks. 2-hour 2,000°F fire rating, ballistic & impact tested, manufactured in Suwanee, GA.",
+    "Licensed STI Fireguard® UL 2085 thermally insulated, double-wall steel aboveground tanks with 2-hour 2,000°F fire rating, built in Suwanee, GA.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/above-ground-tanks/fireguard-ul-2085",
   },

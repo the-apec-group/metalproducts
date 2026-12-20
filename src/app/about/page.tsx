@@ -10,9 +10,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "About Metal Products Company | Trusted U.S. Tank Manufacturer Since 1941",
+    "About Metal Products Company | Steel Tank Maker Since 1941",
   description:
-    "Discover Metal Products Company — a trusted U.S. tank manufacturer founded in 1941 in Suwanee, GA, delivering reliable underground, aboveground, and custom tank solutions.",
+    "Founded in 1941 in Suwanee, GA, Metal Products Company fabricates UL-listed underground, aboveground, oil-water separator, and custom steel tanks.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/about",
   },

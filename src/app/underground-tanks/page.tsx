@@ -14,9 +14,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Underground Storage Tanks (UL 58, STI-P3, ACT-100) | Metal Products Company",
+    "Underground Storage Tanks (UL 58, STI-P3) | Metal Products",
   description:
-    "Metal Products Company manufactures durable, EPA-compliant underground storage tanks (UL 58, STI-P3 cathodic, ACT-100 composite, Elutron) built in the USA for long-term corrosion resistance.",
+    "EPA-compliant underground storage tanks (UL 58, STI-P3 cathodic, ACT-100 composite, Elutron) built in the USA for long-term corrosion protection.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/underground-tanks",
   },

@@ -4,9 +4,9 @@ import { Shield, Zap, CheckCircle2, FileText, ArrowRight, Phone } from "lucide-r
 import Cta from "@/app/home/sections/cta";
 
 export const metadata: Metadata = {
-  title: "STI-P3® Cathodically Protected Underground Tanks | Metal Products Company",
+  title: "STI-P3® Cathodic Underground Tanks | Metal Products",
   description:
-    "Licensed STI-P3® underground steel storage tanks (UL 58 & UL 1746 Part 1) with triple corrosion protection: dielectric coating, electrical isolation bushings, and sacrificial zinc/magnesium anodes.",
+    "Licensed STI-P3® underground steel tanks (UL 58 & UL 1746 Part 1) with triple corrosion protection: coating, isolation bushings, and anodes.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/underground-tanks/sti-p3",
   },

@@ -8,9 +8,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Tank Specifications, Installation Manuals & Warranties | Metal Products Company",
+    "Tank Specs, Manuals & Warranties | Metal Products Company",
   description:
-    "Download official UL 142, Fireguard UL 2085, Flameshield, STI-P3, ELUTRON, and AquaClean oil-water separator specification sheets, installation manuals, and warranty documents.",
+    "Download UL 142, Fireguard UL 2085, Flameshield, STI-P3, ELUTRON, and AquaClean oil-water separator spec sheets, manuals, and warranty docs.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/resources",
   },

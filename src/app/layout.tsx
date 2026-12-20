@@ -43,35 +43,25 @@ const libreBaskerville = Libre_Baskerville({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.metalproductsusa.com"),
   title: {
-    default:
-      "Metal Products Company | Custom Steel Tank Manufacturer Since 1941",
+    default: "Metal Products Company | Custom Steel Tanks Since 1941",
     template: "%s",
   },
   description:
-    "Metal Products Company manufactures UL-listed aboveground tanks (UL 142, UL 2085 Fireguard, Flameshield), underground tanks (UL 58, STI-P3, ACT-100), oil-water separators, and oilfield tanks in Suwanee, GA.",
+    "USA-made UL 142 and UL 2085 Fireguard aboveground tanks, UL 58 underground tanks, oil-water separators, and oilfield tanks built since 1941.",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://www.metalproductsusa.com",
     siteName: "Metal Products Company",
-    title: "Metal Products Company | Custom Steel Tank Manufacturer Since 1941",
+    title: "Metal Products Company | Custom Steel Tanks Since 1941",
     description:
-      "Trusted U.S. manufacturer of UL-listed aboveground storage tanks, underground storage tanks, oil-water separators, and oilfield tanks since 1941.",
-    images: [
-      {
-        url: "/images/backgrounds/home/Hero_Home_New.webp",
-        width: 1200,
-        height: 630,
-        alt: "Metal Products Company Industrial Tank Manufacturing Facility",
-      },
-    ],
+      "USA-made UL 142 and UL 2085 Fireguard aboveground tanks, UL 58 underground tanks, oil-water separators, and oilfield tanks built since 1941.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Metal Products Company | Custom Steel Tank Manufacturer Since 1941",
+    title: "Metal Products Company | Custom Steel Tanks Since 1941",
     description:
-      "Trusted U.S. manufacturer of UL-listed aboveground storage tanks, underground storage tanks, oil-water separators, and oilfield tanks since 1941.",
-    images: ["/images/backgrounds/home/Hero_Home_New.webp"],
+      "USA-made UL 142 and UL 2085 Fireguard aboveground tanks, UL 58 underground tanks, oil-water separators, and oilfield tanks built since 1941.",
   },
   icons: {
     icon: [

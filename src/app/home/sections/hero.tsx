@@ -182,6 +182,11 @@ const Hero: React.FC = () => {
               Made in
               <br />
               <em className="not-italic text-[#c62931]">the</em> USA
+              <span className="sr-only">
+                {" "}
+                — Custom Steel Storage Tanks (UL 142, UL 2085, UL 58) by Metal
+                Products Company
+              </span>
             </h1>
           </div>
 
