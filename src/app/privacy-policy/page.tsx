@@ -5,9 +5,9 @@ import PrivacyPolicySchema from "@/components/schema/PrivacySchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Metal Products Company — Building Trust Since 1941",
+  title: "Privacy Policy | Metal Products Company",
   description:
-    "Read the Privacy Policy of Metal Products Company to learn how we collect, use, and safeguard your personal information across our website and services.",
+    "Read the Privacy Policy of Metal Products Company to learn how we collect, use, and safeguard your personal information across our website.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/privacy-policy",
   },

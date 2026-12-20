@@ -12,9 +12,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Metal Products Company | Custom Steel Tank Manufacturer — Trust Since 1941",
+    "Metal Products Company | Custom Steel Tanks Since 1941",
   description:
-    "Metal Products Company builds durable, USA-made UL 142 and UL 2085 aboveground, UL 58 underground, oil-water separator, and oilfield tanks—trusted for custom tank manufacturing since 1941.",
+    "USA-made UL 142 and UL 2085 aboveground tanks, UL 58 underground tanks, oil-water separators, and oilfield tanks built since 1941.",
   alternates: {
     canonical: "https://www.metalproductsusa.com",
   },

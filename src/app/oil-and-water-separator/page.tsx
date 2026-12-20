@@ -15,9 +15,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "EPA-Compliant Oil-Water Separators (AquaClean®) | Metal Products Company",
+    "EPA Oil-Water Separators (AquaClean®) | Metal Products",
   description:
-    "Metal Products Company designs and builds durable, EPA-compliant AquaClean® oil-water separators engineered for efficient hydrocarbon removal and reliable long-term performance.",
+    "Metal Products Company builds EPA-compliant AquaClean® oil-water separators engineered for efficient hydrocarbon removal and reliable performance.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/oil-and-water-separator",
   },

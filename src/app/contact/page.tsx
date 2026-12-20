@@ -11,9 +11,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Contact Metal Products Company | Request a Custom Tank Quote — Since 1941",
+    "Contact Metal Products Company | Request a Tank Quote",
   description:
-    "Get in touch with Metal Products Company in Suwanee, GA for custom aboveground, underground, oil-water separator, and oilfield tank quotes and engineering support.",
+    "Contact Metal Products Company in Suwanee, GA for custom aboveground, underground, oil-water separator, and oilfield tank quotes and engineering.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/contact",
   },

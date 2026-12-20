@@ -11,9 +11,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Heavy-Duty Oilfield Storage Tanks & Production Vessels | Metal Products Company",
+    "Oilfield Storage Tanks & Vessels | Metal Products Company",
   description:
-    "Metal Products Company manufactures durable, pressure-safe oilfield storage tanks built in the USA for reliability, compliance, and harsh field conditions.",
+    "Metal Products Company manufactures durable, pressure-safe oilfield storage tanks built in the USA for reliability, compliance, and harsh field use.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/oilfield-tanks-resources",
   },

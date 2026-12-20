@@ -4,9 +4,9 @@ import { Shield, Flame, CheckCircle2, FileText, ArrowRight, Phone } from "lucide
 import Cta from "@/app/home/sections/cta";
 
 export const metadata: Metadata = {
-  title: "Flameshield® UL 142 Fire-Tested Aboveground Tanks | Metal Products Company",
+  title: "Flameshield® UL 142 Aboveground Tanks | Metal Products",
   description:
-    "Licensed STI Flameshield® UL 142 double-wall steel aboveground storage tanks with 2-hour 2,000°F Southwest Research Institute (SwRI 97-04) fire testing. Built in Suwanee, GA.",
+    "Licensed STI Flameshield® UL 142 double-wall steel aboveground tanks with 2-hour 2,000°F SwRI 97-04 fire testing, manufactured in Suwanee, GA.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/above-ground-tanks/flameshield-ul-142",
   },

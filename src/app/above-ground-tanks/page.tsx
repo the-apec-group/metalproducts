@@ -14,9 +14,9 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title:
-    "Above Ground Storage Tanks (UL 142 & UL 2085) | Metal Products Company",
+    "Aboveground Storage Tanks (UL 142 & 2085) | Metal Products",
   description:
-    "Metal Products Company manufactures durable, corrosion-resistant above ground fuel and storage tanks (UL 142, Fireguard UL 2085, Flameshield) built in the USA for long-term performance and safety.",
+    "USA-made UL 142, Fireguard UL 2085, and Flameshield aboveground fuel and chemical storage tanks built for long-term durability and fire safety.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/above-ground-tanks",
   },

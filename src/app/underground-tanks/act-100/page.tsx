@@ -4,9 +4,9 @@ import { Shield, Layers, CheckCircle2, FileText, ArrowRight, Phone } from "lucid
 import Cta from "@/app/home/sections/cta";
 
 export const metadata: Metadata = {
-  title: "ACT-100® & ACT-100-U® Composite Underground Tanks | Metal Products Company",
+  title: "ACT-100® & ACT-100-U® Underground Tanks | Metal Products",
   description:
-    "Licensed STI ACT-100® FRP composite and ACT-100-U® urethane-clad steel underground storage tanks (UL 58 & UL 1746 Part 2). 100-mil external corrosion barrier manufactured in Suwanee, GA.",
+    "Licensed STI ACT-100® FRP composite and ACT-100-U® urethane-clad steel underground tanks (UL 58 & UL 1746 Part 2) manufactured in Suwanee, GA.",
   alternates: {
     canonical: "https://www.metalproductsusa.com/underground-tanks/act-100",
   },
